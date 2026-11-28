@@ -3,23 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bereket Tadesse · Frontend Developer</title>
-<meta name="description" content="Frontend developer in Addis Ababa building fast, accessible interfaces in HTML, CSS and JavaScript. Open to freelance and full-time roles.">
+<title>Bereket Tadesse · Junior Full Stack Developer</title>
+<meta name="description" content="Junior full stack developer in Addis Ababa. React and Next.js on the front end, Node and Express on the server. Open to freelance and full-time roles.">
 <meta name="author" content="Bereket Tadesse">
 <meta name="theme-color" content="#fafaf7">
 <link rel="canonical" href="https://bereket-codes.github.io/">
 
 <!-- Social preview: drop a 1200x630 image named og.jpg next to this file -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="Bereket Tadesse · Frontend Developer">
-<meta property="og:description" content="Frontend developer in Addis Ababa. I build fast, accessible interfaces in HTML, CSS and JavaScript.">
+<meta property="og:title" content="Bereket Tadesse · Junior Full Stack Developer">
+<meta property="og:description" content="Junior full stack developer in Addis Ababa. React and Next.js on the front end, Node and Express on the server.">
 <meta property="og:url" content="https://bereket-codes.github.io/">
 <meta property="og:image" content="https://bereket-codes.github.io/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Bereket Tadesse · Frontend Developer">
-<meta name="twitter:description" content="Frontend developer in Addis Ababa. Fast, accessible interfaces in HTML, CSS and JavaScript.">
+<meta name="twitter:title" content="Bereket Tadesse · Junior Full Stack Developer">
+<meta name="twitter:description" content="Junior full stack developer in Addis Ababa. React and Next.js on the front end, Node and Express on the server.">
 <meta name="twitter:image" content="https://bereket-codes.github.io/og.jpg">
 
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23fafaf7'/><text x='32' y='46' font-family='Helvetica,Arial,sans-serif' font-size='32' font-weight='800' text-anchor='middle' fill='%23b8925a'>B.</text></svg>">
@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Bereket Tadesse","jobTitle":"Frontend Developer","url":"https://bereket-codes.github.io/","address":{"@type":"PostalAddress","addressLocality":"Addis Ababa","addressCountry":"ET"},"knowsAbout":["HTML5","CSS3","JavaScript","React","Bootstrap","UI/UX Design"],"alumniOf":{"@type":"CollegeOrUniversity","name":"Unity University"},"sameAs":["https://github.com/bereket-codes","https://www.linkedin.com/in/bereket-tadesse-17bbb8415","https://t.me/Bk_tad"]}
+{"@context":"https://schema.org","@type":"Person","name":"Bereket Tadesse","jobTitle":"Junior Full Stack Developer","url":"https://bereket-codes.github.io/","address":{"@type":"PostalAddress","addressLocality":"Addis Ababa","addressCountry":"ET"},"knowsAbout":["React","Next.js","JavaScript","HTML5","CSS3","Bootstrap","Node.js","Express","REST APIs","SQL","Git"],"alumniOf":{"@type":"CollegeOrUniversity","name":"Unity University"},"sameAs":["https://github.com/bereket-codes","https://www.linkedin.com/in/bereket-tadesse-17bbb8415","https://t.me/Bk_tad"]}
 </script>
 
 <script>
@@ -76,7 +76,7 @@ main{flex:1 0 auto;display:flex;flex-direction:column}
 
 /* tabs — .active is JS-driven, :target is the no-JS fallback */
 .tab-section{display:none}
-.tab-section.active,.tab-section:target{display:flex;flex-direction:column;justify-content:center;min-height:calc(100svh - var(--nav-h));padding-block:clamp(2.5rem,7vh,5rem)}
+.tab-section.active,.tab-section:target{display:flex;flex-direction:column;justify-content:center;min-height:calc(100svh - var(--nav-h));padding-block:clamp(2rem,5vh,4rem)}
 body:has(.tab-section:target) .tab-section.active:not(:target){display:none}
 @supports not (view-transition-name:none){.tab-section.active{animation:tabIn .6s var(--ease-out-expo) both}}
 @keyframes tabIn{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
@@ -151,20 +151,21 @@ body:has(.tab-section:target) .tab-section.active:not(:target){display:none}
 
 /* ============ ABOUT ============ */
 #about{background:var(--surface)}
-.about-media{display:flex;flex-direction:column;height:100%;min-height:clamp(380px,44vw,560px)}
+.about-media{display:flex;flex-direction:column;height:auto;min-height:0;width:100%;max-width:400px;margin-inline:auto}
 .media-frame{position:relative;overflow:hidden;border-radius:1.6rem;background:linear-gradient(140deg,#f6f3ed,#e9e3da);box-shadow:0 34px 70px -46px rgba(26,26,26,.6);transition:transform .7s var(--ease-out-expo),box-shadow .7s var(--ease-out-expo)}
 .media-frame::after{content:'';position:absolute;inset:0;border-radius:inherit;border:1px solid rgba(200,169,126,0);transition:border-color .6s var(--ease-soft);pointer-events:none;z-index:2}
 .media-frame:hover{transform:translate3d(0,-6px,0);box-shadow:0 44px 80px -46px rgba(26,26,26,.5)}
 .media-frame:hover::after{border-color:rgba(200,169,126,.55)}
-.about-media img{width:100%;flex:1 1 auto;min-height:0;object-fit:cover;object-position:center 22%;display:block}
+.about-media img{width:100%;flex:0 0 auto;height:clamp(320px,36vw,470px);object-fit:cover;object-position:center 22%;display:block}
 .media-fallback{display:none}
 .about-fallback{align-items:center;justify-content:center;flex:1 1 auto;min-height:0;font-size:clamp(3rem,8vw,4.5rem);font-weight:900;letter-spacing:-.04em;color:var(--accent-dark);background:radial-gradient(circle at 50% 40%,rgba(200,169,126,.22),transparent 70%),linear-gradient(140deg,#f6f3ed,#e9e3da)}
 .media-frame.is-missing img{display:none}
 .media-frame.is-missing .media-fallback{display:flex}
 .about-caption{padding:.75rem 1.1rem;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--muted);background:rgba(255,255,255,.72);border-top:1px solid var(--border);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 
-.about-copy{color:var(--muted);line-height:1.8;font-size:1.02rem;max-width:56ch}
-.about-quote{margin:1.7rem 0 0;padding:.15rem 0 .15rem 1.25rem;border-left:2px solid var(--accent);font-size:1.08rem;line-height:1.65;font-weight:500;color:var(--text);max-width:52ch}
+.about-copy{color:#57534d;line-height:1.8;font-size:1.02rem;max-width:56ch}
+.about-copy + .about-copy{margin-top:1.05rem}
+.about-copy strong{color:var(--text);font-weight:600}
 .about-rail{list-style:none;margin:1.9rem 0 0;padding:0 0 0 1.35rem;border-left:1px solid var(--border)}
 .about-rail li{position:relative;padding-bottom:1.15rem}
 .about-rail li:last-child{padding-bottom:0}
@@ -173,11 +174,11 @@ body:has(.tab-section:target) .tab-section.active:not(:target){display:none}
 .about-rail span{display:block;font-size:.94rem;line-height:1.55;color:var(--muted)}
 
 /* ============ SKILLS ============ */
-.skills-group-label{font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;font-weight:700;color:var(--muted);margin:0 0 .9rem}
+.skills-group-label{font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;font-weight:700;color:var(--muted);margin:1.5rem 0 .8rem}
 .card-surface{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--border);transition:transform .5s var(--ease-out-expo),border-color .45s var(--ease-soft),box-shadow .55s var(--ease-out-expo)}
 .card-surface::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;background:radial-gradient(240px circle at var(--mx,50%) var(--my,0%),rgba(200,169,126,.18),transparent 68%);opacity:0;transition:opacity .5s var(--ease-soft)}
 .card-surface:hover::before{opacity:1}
-.skill-card{height:100%;border-radius:1rem;padding:1.6rem 1rem;text-align:center}
+.skill-card{height:100%;border-radius:1rem;padding:2rem 1rem 1.75rem;text-align:center}
 .skill-card:hover{transform:translate3d(0,-6px,0);border-color:rgba(200,169,126,.75);box-shadow:0 28px 46px -36px rgba(26,26,26,.75)}
 .skill-icon{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto .95rem;font-size:1.35rem;color:var(--accent-ink);background:var(--bg);transition:background .4s var(--ease-soft),color .4s var(--ease-soft),transform .6s var(--ease-spring),box-shadow .5s var(--ease-out-expo)}
 .skill-card:hover .skill-icon{background:var(--accent-ink);color:#fff;transform:translate3d(0,-2px,0) rotate(-5deg) scale(1.09);box-shadow:0 16px 26px -16px rgba(138,102,52,.95)}
@@ -187,7 +188,7 @@ body:has(.tab-section:target) .tab-section.active:not(:target){display:none}
 /* ============ PROJECTS ============ */
 .project-card{height:100%;border-radius:1.4rem;display:flex;flex-direction:column;transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translate3d(0,var(--lift,0px),0);transition:transform .45s var(--ease-out-expo),border-color .45s var(--ease-soft),box-shadow .55s var(--ease-out-expo)}
 .project-card:hover{--lift:-8px;border-color:rgba(200,169,126,.8);box-shadow:0 40px 70px -46px rgba(26,26,26,.85)}
-.project-image{position:relative;height:240px;overflow:hidden;background:linear-gradient(135deg,#f6f3ed,#e9e3da)}
+.project-image{position:relative;height:265px;overflow:hidden;background:linear-gradient(135deg,#f6f3ed,#e9e3da)}
 .project-image img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform 1.2s var(--ease-out-expo),filter .7s var(--ease-soft)}
 .project-card:hover .project-image img{transform:scale(1.06)}
 .project-image::after{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(26,26,26,.25),transparent 58%);opacity:0;transition:opacity .6s var(--ease-soft);pointer-events:none}
@@ -197,9 +198,11 @@ body:has(.tab-section:target) .tab-section.active:not(:target){display:none}
 .placeholder-icon{position:absolute;top:50%;left:50%;z-index:3;transform:translate(-50%,-50%);font-size:2.8rem;color:var(--accent-ink);display:none}
 .project-image.is-missing .placeholder-icon{display:block}
 .project-image.is-missing img{display:none}
-.project-body{padding:1.5rem;display:flex;flex-direction:column;flex-grow:1;position:relative;z-index:1}
-.project-name{font-size:1.45rem;line-height:1.2;font-weight:800;letter-spacing:-.02em;margin-bottom:.45rem}
-.project-body p{color:var(--muted);line-height:1.65;font-size:.94rem}
+.project-body{padding:1.55rem 1.55rem 1.75rem;display:flex;flex-direction:column;flex-grow:1;position:relative;z-index:1}
+.project-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:.55rem}
+.project-name{font-size:1.42rem;line-height:1.2;font-weight:800;letter-spacing:-.02em;margin:0}
+.project-date{font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:nowrap}
+.project-body p{color:var(--muted);line-height:1.68;font-size:.94rem}
 .project-specs{list-style:none;display:flex;flex-wrap:wrap;gap:.35rem 1rem;margin:.9rem 0 0;padding:0;font-size:.75rem;font-weight:600;color:var(--accent-ink)}
 .project-specs li{position:relative;padding-left:.72rem}
 .project-specs li::before{content:'';position:absolute;left:0;top:.48em;width:4px;height:4px;border-radius:50%;background:var(--accent-dark)}
@@ -255,7 +258,6 @@ body.show-footer footer{display:block}
 .aura,.ring-1,.orbit{width:92vw;height:92vw}
 .ring-2,.orbit-rev{width:64vw;height:64vw}
 .hero-marquee{max-width:100%}
-.about-quote{font-size:1rem}
 .project-image{height:200px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -333,7 +335,7 @@ a[href^="http"]::after{content:" (" attr(href) ")";font-size:.72em;color:#555;fo
             </span>
         </h1>
 
-        <p class="hero-subtitle" data-hero style="--hd:620ms">Frontend developer in Addis Ababa. I build fast, accessible interfaces in HTML, CSS and JavaScript — with an eye for the details that make a page feel finished.</p>
+        <p class="hero-subtitle" data-hero style="--hd:620ms">Junior full stack developer in Addis Ababa. React and Next.js on the front end, Node and Express on the server.</p>
 
         <div class="hero-actions" data-hero style="--hd:740ms">
             <button class="btn-hero btn-hero--solid" data-magnetic data-target="projects"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> View my work</button>
@@ -342,8 +344,8 @@ a[href^="http"]::after{content:" (" attr(href) ")";font-size:.72em;color:#555;fo
 
         <p class="hero-work" data-hero style="--hd:790ms">
             <span class="hero-work-label">Selected work</span>
-            <a href="#projects" data-target="projects">FlowGuard</a>
             <a href="#projects" data-target="projects">Tactical Godfather</a>
+            <a href="#projects" data-target="projects">FlowGuard</a>
         </p>
 
         <div class="hero-marquee" data-hero style="--hd:860ms">
@@ -374,30 +376,36 @@ a[href^="http"]::after{content:" (" attr(href) ")";font-size:.72em;color:#555;fo
 <!-- ABOUT -->
 <section id="about" class="tab-section" aria-labelledby="about-title">
     <div class="container">
-        <div class="row g-4 g-lg-5 align-items-stretch">
+        <div class="text-center mb-4 mb-lg-5">
+            <p class="section-label" data-reveal>About me</p>
+            <h2 class="section-title" id="about-title" data-heading tabindex="-1" data-reveal style="--d:80ms">Hello, I'm<br>Bereket</h2>
+            <div class="section-line line-grow center" data-reveal style="--d:180ms"></div>
+        </div>
+        <div class="row g-4 g-lg-5 align-items-center">
             <div class="col-lg-5">
-                <figure class="about-media media-frame" data-reveal style="--d:40ms">
-                    <img src="me.jpg" alt="Bereket Tadesse, frontend developer" width="800" height="1000" decoding="async" data-fallback>
+                <figure class="about-media media-frame" data-reveal style="--d:120ms">
+                    <img src="me.jpg" alt="Bereket Tadesse, full stack developer" width="800" height="1000" decoding="async" data-fallback>
                     <div class="media-fallback about-fallback"><span>BT</span></div>
                     <figcaption class="about-caption">Addis Ababa · Class of 2026</figcaption>
                 </figure>
             </div>
             <div class="col-lg-7">
-                <p class="section-label" data-reveal style="--d:80ms">About me</p>
-                <h2 class="section-title" id="about-title" data-heading tabindex="-1" data-reveal style="--d:140ms">Education &amp;<br>Background</h2>
-                <div class="section-line line-grow" data-reveal style="--d:220ms"></div>
-                <p class="about-copy" data-reveal style="--d:280ms">
-                    I'm a Computer Science graduate from <strong>Unity University</strong> (Class of 2026) with a
-                    deep focus on frontend development. I build interfaces that are fast, accessible and visually
-                    refined — and I care as much about the millisecond a hover takes to settle as about the layout grid.
+                <p class="about-copy" data-reveal style="--d:200ms">
+                    I'm a <strong>junior full stack developer</strong> in Addis Ababa, and a Computer Science graduate
+                    from <strong>Unity University</strong>. React and Next.js on the front end, Node and Express on the server.
                 </p>
-                <blockquote class="about-quote" data-reveal style="--d:360ms">
-                    A great website isn't just about looking good — it's about making the user feel at home instantly.
-                </blockquote>
+                <p class="about-copy" data-reveal style="--d:260ms">
+                    I like the part where something isn't working and I have to find out why. Most of what I know came
+                    from that — building a project, breaking it, and staying with it until it made sense.
+                </p>
+                <p class="about-copy" data-reveal style="--d:320ms">
+                    Now I want to build things people actually use, with a team I can keep learning from.
+                </p>
                 <ol class="about-rail" data-stagger>
                     <li data-reveal><strong>Degree</strong><span>B.Sc. Computer Science, Unity University · 2026</span></li>
-                    <li data-reveal><strong>Build</strong><span>FlowGuard, HabeshaCart and Tactical Godfather — designed, built and shipped</span></li>
-                    <li data-reveal><strong>Now</strong><span>Open to freelance projects and full-time frontend roles</span></li>
+                    <li data-reveal><strong>Built</strong><span>Tactical Godfather and FlowGuard</span></li>
+                    <li data-reveal><strong>Good at</strong><span>Taking a vague idea and getting it to work</span></li>
+                    <li data-reveal><strong>Now</strong><span>Open to freelance and full-time roles</span></li>
                 </ol>
             </div>
         </div>
@@ -414,20 +422,27 @@ a[href^="http"]::after{content:" (" attr(href) ")";font-size:.72em;color:#555;fo
             <p class="text-muted mx-auto" data-reveal style="--d:240ms;max-width:560px;line-height:1.75">What I reach for every day — and what I'm still deepening.</p>
         </div>
 
-        <p class="skills-group-label text-center" data-reveal>Core stack</p>
-        <div class="row g-3 justify-content-center mb-4" data-stagger>
-            <div class="col-6 col-md-4 col-lg-3" data-reveal><div class="card-surface skill-card" data-tilt="0"><div class="skill-icon"><i class="fa-brands fa-html5" aria-hidden="true"></i></div><h3 class="skill-name">HTML5</h3><small>Semantic markup</small></div></div>
-            <div class="col-6 col-md-4 col-lg-3" data-reveal><div class="card-surface skill-card" data-tilt="0"><div class="skill-icon"><i class="fa-brands fa-css3-alt" aria-hidden="true"></i></div><h3 class="skill-name">CSS3</h3><small>Flexbox, Grid</small></div></div>
-            <div class="col-6 col-md-4 col-lg-3" data-reveal><div class="card-surface skill-card" data-tilt="0"><div class="skill-icon"><i class="fa-brands fa-js" aria-hidden="true"></i></div><h3 class="skill-name">JavaScript</h3><small>ES6+, DOM, APIs</small></div></div>
-            <div class="col-6 col-md-4 col-lg-3" data-reveal><div class="card-surface skill-card" data-tilt="0"><div class="skill-icon"><i class="fa-brands fa-react" aria-hidden="true"></i></div><h3 class="skill-name">React</h3><small>Components, hooks</small></div></div>
-            <div class="col-6 col-md-4 col-lg-3" data-reveal><div class="card-surface skill-card" data-tilt="0"><div class="skill-icon"><i class="fa-brands fa-bootstrap" aria-hidden="true"></i></div><h3 class="skill-name">Bootstrap</h3><small>Responsive UI</small></div></div>
-            <div class="col-6 col-md-4 col-lg-3" data-reveal><div class="card-surface skill-card" data-tilt="0"><div class="skill-icon"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i></div><h3 class="skill-name">Responsive</h3><small>Mobile-first</small></div></div>
-            <div class="col-6 col-md-4 col-lg-3" data-reveal><div class="card-surface skill-card" data-tilt="0"><div class="skill-icon"><i class="fa-brands fa-git-alt" aria-hidden="true"></i></div><h3 class="skill-name">Git</h3><small>Version control</small></div></div>
+        <p class="skills-group-label text-center" data-reveal>Frontend</p>
+        <div class="row g-3 g-lg-4 justify-content-center" data-stagger>
+            <div class="col-6 col-md-4" data-reveal><div class="card-surface skill-card" data-tilt="0"><div class="skill-icon"><i class="fa-brands fa-react" aria-hidden="true"></i></div><h3 class="skill-name">React</h3><small>Components, hooks, state</small></div></div>
+            <div class="col-6 col-md-4" data-reveal><div class="card-surface skill-card" data-tilt="0"><div class="skill-icon"><i class="fa-solid fa-forward" aria-hidden="true"></i></div><h3 class="skill-name">Next.js</h3><small>App Router, server rendering</small></div></div>
+            <div class="col-6 col-md-4" data-reveal><div class="card-surface skill-card" data-tilt="0"><div class="skill-icon"><i class="fa-brands fa-js" aria-hidden="true"></i></div><h3 class="skill-name">JavaScript</h3><small>ES6+, DOM, APIs</small></div></div>
+            <div class="col-6 col-md-4" data-reveal><div class="card-surface skill-card" data-tilt="0"><div class="skill-icon"><i class="fa-brands fa-html5" aria-hidden="true"></i></div><h3 class="skill-name">HTML5</h3><small>Semantic markup</small></div></div>
+            <div class="col-6 col-md-4" data-reveal><div class="card-surface skill-card" data-tilt="0"><div class="skill-icon"><i class="fa-brands fa-css3-alt" aria-hidden="true"></i></div><h3 class="skill-name">CSS3</h3><small>Flexbox, Grid, motion</small></div></div>
+            <div class="col-6 col-md-4" data-reveal><div class="card-surface skill-card" data-tilt="0"><div class="skill-icon"><i class="fa-brands fa-bootstrap" aria-hidden="true"></i></div><h3 class="skill-name">Bootstrap 5</h3><small>Grid and components</small></div></div>
         </div>
 
-        <p class="skills-group-label text-center" data-reveal>Working knowledge</p>
-        <div class="row g-3 justify-content-center" data-stagger>
-            <div class="col-6 col-md-4 col-lg-3" data-reveal><div class="card-surface skill-card" data-tilt="0"><div class="skill-icon"><i class="fa-solid fa-paintbrush" aria-hidden="true"></i></div><h3 class="skill-name">UI/UX design</h3><small>Wireframing, layout</small></div></div>
+        <p class="skills-group-label text-center" data-reveal>Backend</p>
+        <div class="row g-3 g-lg-4 justify-content-center" data-stagger>
+            <div class="col-6 col-md-4" data-reveal><div class="card-surface skill-card" data-tilt="0"><div class="skill-icon"><i class="fa-brands fa-node-js" aria-hidden="true"></i></div><h3 class="skill-name">Node + Express</h3><small>APIs and middleware</small></div></div>
+            <div class="col-6 col-md-4" data-reveal><div class="card-surface skill-card" data-tilt="0"><div class="skill-icon"><i class="fa-solid fa-database" aria-hidden="true"></i></div><h3 class="skill-name">SQL</h3><small>Schemas, joins, transactions</small></div></div>
+            <div class="col-6 col-md-4" data-reveal><div class="card-surface skill-card" data-tilt="0"><div class="skill-icon"><i class="fa-solid fa-plug" aria-hidden="true"></i></div><h3 class="skill-name">REST APIs</h3><small>Routes, JSON, status codes</small></div></div>
+        </div>
+
+        <p class="skills-group-label text-center" data-reveal>Tools</p>
+        <div class="row g-3 g-lg-4 justify-content-center" data-stagger>
+            <div class="col-6 col-md-4" data-reveal><div class="card-surface skill-card" data-tilt="0"><div class="skill-icon"><i class="fa-brands fa-git-alt" aria-hidden="true"></i></div><h3 class="skill-name">Git</h3><small>Branching, version control</small></div></div>
+            <div class="col-6 col-md-4" data-reveal><div class="card-surface skill-card" data-tilt="0"><div class="skill-icon"><i class="fa-brands fa-github" aria-hidden="true"></i></div><h3 class="skill-name">GitHub Actions</h3><small>Build &amp; deploy CI</small></div></div>
         </div>
     </div>
 </section>
@@ -440,7 +455,34 @@ a[href^="http"]::after{content:" (" attr(href) ")";font-size:.72em;color:#555;fo
             <h2 class="section-title" id="projects-title" data-heading tabindex="-1" data-reveal style="--d:80ms">Featured<br>Projects</h2>
             <div class="section-line line-grow center" data-reveal style="--d:180ms"></div>
         </div>
-        <div class="row g-4" data-stagger>
+        <div class="row g-4 justify-content-center" data-stagger>
+            <div class="col-md-6" data-reveal>
+                <article class="card-surface project-card" data-tilt="5">
+                    <div class="project-image">
+                        <img src="TacticalGodfather.jpg" alt="Tactical Godfather lineup builder with a full XI on the pitch" width="1200" height="800" loading="lazy" decoding="async" data-fallback>
+                        <div class="placeholder-icon"><i class="fa-solid fa-futbol" aria-hidden="true"></i></div>
+                    </div>
+                    <div class="project-body">
+                        <div class="project-head">
+                            <h3 class="project-name">Tactical Godfather</h3>
+                            <span class="project-date">Nov 2026</span>
+                        </div>
+                        <p class="project-summary flex-grow-1">A React 19 squad builder. Drag or click 17 players into a 4-3-3, 4-2-3-1 or 4-4-2, set tempo, line and pressing, then let Sir Alex rate the setup and name the weakest link.</p>
+                        <ul class="project-specs">
+                            <li>17-player squad</li>
+                            <li>Drag or click to place</li>
+                            <li>Sir Alex's verdict</li>
+                        </ul>
+                        <div class="project-tags">
+                            <span class="project-tag">React</span><span class="project-tag">@dnd-kit</span><span class="project-tag">Framer Motion</span><span class="project-tag">CSS3</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://bereket-codes.github.io/tactical-godfather/" target="_blank" rel="noopener noreferrer" class="btn-project">Open the app <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                            <a href="https://github.com/bereket-codes/tactical-godfather" target="_blank" rel="noopener noreferrer" class="link-project">View code <i class="fa-brands fa-github" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                </article>
+            </div>
             <div class="col-md-6" data-reveal>
                 <article class="card-surface project-card" data-tilt="5">
                     <div class="project-image">
@@ -448,8 +490,11 @@ a[href^="http"]::after{content:" (" attr(href) ")";font-size:.72em;color:#555;fo
                         <div class="placeholder-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div>
                     </div>
                     <div class="project-body">
-                        <h3 class="project-name">FlowGuard</h3>
-                        <p class="project-summary flex-grow-1">A paycheck allocator. Enter your income, choose 50/30/20, 60/20/20 or a custom split, lock the plan in, then revisit it as a dashboard that shows every dollar already assigned.</p>
+                        <div class="project-head">
+                            <h3 class="project-name">FlowGuard</h3>
+                            <span class="project-date">Jun 2026</span>
+                        </div>
+                        <p class="project-summary flex-grow-1">A paycheck allocator. Enter your income, choose 50/30/20, 60/20/20 or a custom split, lock the plan in, then revisit it as a dashboard that shows every birr already assigned.</p>
                         <ul class="project-specs">
                             <li>3-step flow</li>
                             <li>No account needed</li>
@@ -461,53 +506,6 @@ a[href^="http"]::after{content:" (" attr(href) ")";font-size:.72em;color:#555;fo
                         <div class="project-links">
                             <a href="https://bereket-codes.github.io/FlowGuard/" target="_blank" rel="noopener noreferrer" class="btn-project">Open FlowGuard <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
                             <a href="https://github.com/bereket-codes/FlowGuard" target="_blank" rel="noopener noreferrer" class="link-project">View code <i class="fa-brands fa-github" aria-hidden="true"></i></a>
-                        </div>
-                    </div>
-                </article>
-            </div>
-            <div class="col-md-6" data-reveal>
-                <article class="card-surface project-card" data-tilt="5">
-                    <div class="project-image">
-                        <img src="TacticalGodfather.jpg" alt="Tactical Godfather lineup builder with a full XI on the pitch" width="1200" height="800" loading="lazy" decoding="async" data-fallback>
-                        <div class="placeholder-icon"><i class="fa-solid fa-futbol" aria-hidden="true"></i></div>
-                    </div>
-                    <div class="project-body">
-                        <h3 class="project-name">Tactical Godfather</h3>
-                        <p class="project-summary flex-grow-1">A football tactical board. Drag players into a 4-3-3, 4-2-3-1 or 4-4-2, set a role for each one, and let Sir Alex explain exactly how the shape gets beaten.</p>
-                        <ul class="project-specs">
-                            <li>17-player squad</li>
-                            <li>Best XI autofill</li>
-                            <li>Role instructions</li>
-                        </ul>
-                        <div class="project-tags">
-                            <span class="project-tag">React</span><span class="project-tag">JavaScript</span><span class="project-tag">dnd-kit</span><span class="project-tag">Framer Motion</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://bereket-codes.github.io/tactical-godfather/" target="_blank" rel="noopener noreferrer" class="btn-project">Open Tactical Godfather <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                            <a href="https://github.com/bereket-codes/tactical-godfather" target="_blank" rel="noopener noreferrer" class="link-project">View code <i class="fa-brands fa-github" aria-hidden="true"></i></a>
-                        </div>
-                    </div>
-                </article>
-            </div>
-            <div class="col-md-6" data-reveal>
-                <article class="card-surface project-card" data-tilt="5">
-                    <div class="project-image">
-                        <img src="Habeshacart.jpg" alt="HabeshaCart storefront showing six products priced in ETB" width="1200" height="800" loading="lazy" decoding="async" data-fallback>
-                        <div class="placeholder-icon"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i></div>
-                    </div>
-                    <div class="project-body">
-                        <h3 class="project-name">HabeshaCart</h3>
-                        <p class="project-summary flex-grow-1">A six-product storefront priced in ETB. Totals recalculate as items go in the cart, with subtotal and delivery broken out before a simulated Telebirr checkout.</p>
-                        <ul class="project-specs">
-                            <li>Live cart totals</li>
-                            <li>ETB pricing</li>
-                            <li>Telebirr flow</li>
-                        </ul>
-                        <div class="project-tags">
-                            <span class="project-tag">HTML5</span><span class="project-tag">CSS3</span><span class="project-tag">JavaScript</span><span class="project-tag">E-commerce</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://bereket-codes.github.io/habeshacart/" target="_blank" rel="noopener noreferrer" class="btn-project">Open HabeshaCart <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
                         </div>
                     </div>
                 </article>
@@ -553,7 +551,7 @@ a[href^="http"]::after{content:" (" attr(href) ")";font-size:.72em;color:#555;fo
     var sections = $$('.tab-section'), navLinks = $$('.nav-list .nav-link'),
         navList = $('.nav-list'), ind = $('.nav-indicator'), cur = 'home',
         TITLES = {
-            home: 'Bereket Tadesse · Frontend Developer', about: 'About · Bereket Tadesse',
+            home: 'Bereket Tadesse · Junior Full Stack Developer', about: 'About · Bereket Tadesse',
             skills: 'Skills · Bereket Tadesse', projects: 'Projects · Bereket Tadesse',
             contact: 'Contact · Bereket Tadesse'
         };
