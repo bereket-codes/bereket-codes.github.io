@@ -1,0 +1,79 @@
+name: apply-next-buttons
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Apply patch
+        shell: bash
+        env:
+          B64: >-
+            LS0tIC90bXAvb2xkLWluZGV4Lmh0bWwJMjAyNi0xMS0yOSAxMjozMTozOS41NDA0MzQyNTUgKzAw
+            MDAKKysrIGluZGV4Lmh0bWwJMjAyNi0xMS0yOSAxMjoyODoyNS41MDUyNDEzODMgKzAwMDAKQEAg
+            LTEzOCwwICsxMzksNiBAQAorLnNlY3Rpb24tbmV4dHtkaXNwbGF5OmZsZXg7anVzdGlmeS1jb250
+            ZW50OmNlbnRlcjttYXJnaW4tdG9wOmNsYW1wKDIuMnJlbSw0dncsMy4ycmVtKX0KKy5zZWN0aW9u
+            LW5leHQtYnRue2dhcDouNTVyZW07cGFkZGluZzouNzJyZW0gMS4zNXJlbTtmb250LXNpemU6Ljg0
+            cmVtfQorLnNlY3Rpb24tbmV4dC1raWNrZXJ7Zm9udC1zaXplOi42NHJlbTtsZXR0ZXItc3BhY2lu
+            ZzouMmVtO3RleHQtdHJhbnNmb3JtOnVwcGVyY2FzZTtjb2xvcjp2YXIoLS1tdXRlZCk7Zm9udC13
+            ZWlnaHQ6NjAwO3RyYW5zaXRpb246Y29sb3IgLjM1cyB2YXIoLS1lYXNlLXNvZnQpfQorLnNlY3Rp
+            b24tbmV4dC1idG4gaXtmb250LXNpemU6Ljc4cmVtfQorLnNlY3Rpb24tbmV4dC1idG46aG92ZXIg
+            LnNlY3Rpb24tbmV4dC1raWNrZXJ7Y29sb3I6dmFyKC0tY29weSl9Cisuc2VjdGlvbi1uZXh0LWJ0
+            bjpob3ZlciBpe3RyYW5zZm9ybTp0cmFuc2xhdGUzZCgzcHgsMCwwKX0KQEAgLTI4NyArMjkzIEBA
+            Ci0uc2l0ZS1uYXYsLnNjcm9sbC1wcm9ncmVzcywubW90aW9uLWZpZWxkLC5oZXJvLWZpZWxkLC5o
+            ZXJvLW1hcnF1ZWUsLnNraXAsZm9vdGVye2Rpc3BsYXk6bm9uZSFpbXBvcnRhbnR9Cisuc2l0ZS1u
+            YXYsLnNjcm9sbC1wcm9ncmVzcywubW90aW9uLWZpZWxkLC5oZXJvLWZpZWxkLC5oZXJvLW1hcnF1
+            ZWUsLnNlY3Rpb24tbmV4dCwuc2tpcCxmb290ZXJ7ZGlzcGxheTpub25lIWltcG9ydGFudH0KQEAg
+            LTM4NywwICszOTQsNCBAQAorCisgICAgICAgIDxkaXYgY2xhc3M9InNlY3Rpb24tbmV4dCIgZGF0
+            YS1oZXJvIHN0eWxlPSItLWhkOjk0MG1zIj4KKyAgICAgICAgICAgIDxhIGNsYXNzPSJidG4taGVy
+            byBidG4taGVyby0tZ2hvc3Qgc2VjdGlvbi1uZXh0LWJ0biIgaHJlZj0iI2Fib3V0IiBkYXRhLXRh
+            cmdldD0iYWJvdXQiPjxzcGFuIGNsYXNzPSJzZWN0aW9uLW5leHQta2lja2VyIj5OZXh0PC9zcGFu
+            PiBBYm91dCBtZSA8aSBjbGFzcz0iZmEtc29saWQgZmEtYXJyb3ctcmlnaHQiIGFyaWEtaGlkZGVu
+            PSJ0cnVlIj48L2k+PC9hPgorICAgICAgICA8L2Rpdj4KQEAgLTQzNywwICs0NDgsNCBAQAorCisg
+            ICAgICAgIDxkaXYgY2xhc3M9InNlY3Rpb24tbmV4dCIgZGF0YS1yZXZlYWwgc3R5bGU9Ii0tZDoz
+            NjBtcyI+CisgICAgICAgICAgICA8YSBjbGFzcz0iYnRuLWhlcm8gYnRuLWhlcm8tLWdob3N0IHNl
+            Y3Rpb24tbmV4dC1idG4iIGhyZWY9IiNza2lsbHMiIGRhdGEtdGFyZ2V0PSJza2lsbHMiPjxzcGFu
+            IGNsYXNzPSJzZWN0aW9uLW5leHQta2lja2VyIj5OZXh0PC9zcGFuPiBTa2lsbHMgPGkgY2xhc3M9
+            ImZhLXNvbGlkIGZhLWFycm93LXJpZ2h0IiBhcmlhLWhpZGRlbj0idHJ1ZSI+PC9pPjwvYT4KKyAg
+            ICAgICAgPC9kaXY+CkBAIC00NzIsMCArNDg3LDQgQEAKKworICAgICAgICA8ZGl2IGNsYXNzPSJz
+            ZWN0aW9uLW5leHQiIGRhdGEtcmV2ZWFsIHN0eWxlPSItLWQ6MzYwbXMiPgorICAgICAgICAgICAg
+            PGEgY2xhc3M9ImJ0bi1oZXJvIGJ0bi1oZXJvLS1naG9zdCBzZWN0aW9uLW5leHQtYnRuIiBocmVm
+            PSIjcHJvamVjdHMiIGRhdGEtdGFyZ2V0PSJwcm9qZWN0cyI+PHNwYW4gY2xhc3M9InNlY3Rpb24t
+            bmV4dC1raWNrZXIiPk5leHQ8L3NwYW4+IFByb2plY3RzIDxpIGNsYXNzPSJmYS1zb2xpZCBmYS1h
+            cnJvdy1yaWdodCIgYXJpYS1oaWRkZW49InRydWUiPjwvaT48L2E+CisgICAgICAgIDwvZGl2PgpA
+            QCAtNTM5LDAgKzU1OCw0IEBACisKKyAgICAgICAgPGRpdiBjbGFzcz0ic2VjdGlvbi1uZXh0IiBk
+            YXRhLXJldmVhbCBzdHlsZT0iLS1kOjM2MG1zIj4KKyAgICAgICAgICAgIDxhIGNsYXNzPSJidG4t
+            aGVybyBidG4taGVyby0tZ2hvc3Qgc2VjdGlvbi1uZXh0LWJ0biIgaHJlZj0iI2NvbnRhY3QiIGRh
+            dGEtdGFyZ2V0PSJjb250YWN0Ij48c3BhbiBjbGFzcz0ic2VjdGlvbi1uZXh0LWtpY2tlciI+TmV4
+            dDwvc3Bhbj4gTGV0J3MgdGFsayA8aSBjbGFzcz0iZmEtc29saWQgZmEtYXJyb3ctcmlnaHQiIGFy
+            aWEtaGlkZGVuPSJ0cnVlIj48L2k+PC9hPgorICAgICAgICA8L2Rpdj4KQEAgLTU1NSwwICs1Nzgs
+            NCBAQAorICAgICAgICA8L2Rpdj4KKworICAgICAgICA8ZGl2IGNsYXNzPSJzZWN0aW9uLW5leHQi
+            IGRhdGEtcmV2ZWFsIHN0eWxlPSItLWQ6MzAwbXMiPgorICAgICAgICAgICAgPGEgY2xhc3M9ImJ0
+            bi1oZXJvIGJ0bi1oZXJvLS1naG9zdCBzZWN0aW9uLW5leHQtYnRuIiBocmVmPSIjaG9tZSIgZGF0
+            YS10YXJnZXQ9ImhvbWUiPjxzcGFuIGNsYXNzPSJzZWN0aW9uLW5leHQta2lja2VyIj5CYWNrIHRv
+            PC9zcGFuPiBIb21lIDxpIGNsYXNzPSJmYS1zb2xpZCBmYS1hcnJvdy11cCIgYXJpYS1oaWRkZW49
+            InRydWUiPjwvaT48L2E+Cg==
+        run: |
+          set -euo pipefail
+          printf '%s' "$B64" | tr -d ' ' | base64 -d > /tmp/next.diff
+          patch -p0 index.html < /tmp/next.diff
+          test "$(md5sum index.html | cut -d' ' -f1)" = "3757983206f700e7c739950bc7e9018c"
+          echo "patched OK"
+      - name: Commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "bereket-codes"
+          git config user.email "tadessebereket779@gmail.com"
+          git add index.html
+          git commit -m "feat: add a next button to every page"
+          git push origin HEAD:main
