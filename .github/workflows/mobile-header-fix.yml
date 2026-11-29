@@ -1,0 +1,35 @@
+name: mobile-header-fix
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply mobile header styling
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib
+          p = Path('index.html')
+          s = p.read_text(encoding='utf-8')
+          old = "@media (max-width:991.98px){\n.site-nav .navbar-collapse{padding-bottom:1rem}"
+          new = "@media (max-width:991.98px){\n/* softer, fading header on phones \u2014 a solid black bar over the warm hero reads as a seam */\n:root{--nav-h:64px}\n.site-nav{background:linear-gradient(180deg,rgba(13,12,10,.9) 0%,rgba(12,11,9,.7) 70%,rgba(10,10,10,.4) 100%);-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);border-bottom-color:transparent}\n.site-nav.is-scrolled{background:linear-gradient(180deg,rgba(12,11,9,.96) 0%,rgba(10,10,10,.86) 100%);border-bottom-color:var(--border)}\n.site-nav .navbar-collapse{padding-bottom:1rem}"
+          if new in s:
+              print('already applied')
+          else:
+              assert s.count(old) == 1, 'anchor not unique'
+              s = s.replace(old, new)
+              p.write_text(s, encoding='utf-8')
+          print('md5', hashlib.md5(p.read_bytes()).hexdigest(), 'bytes', p.stat().st_size)
+          PY
+      - name: Commit if changed
+        run: |
+          git config user.name "Bereket Tadesse"
+          git config user.email "tadessebereket79@gmail.com"
+          git add index.html
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "style: soften the phone header so it fades into the hero"
+          git push
