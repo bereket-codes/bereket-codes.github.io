@@ -136,6 +136,12 @@ html:not(.js) body:has(.tab-section:target) .tab-section.active:not(:target){dis
 .btn-hero--ghost{background:var(--ghost-bg);color:var(--text);border-color:var(--border);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .btn-hero--ghost:hover{background:var(--surface);border-color:var(--accent);color:var(--text)}
 .btn-hero--ghost:hover i{transform:translate3d(0,-2px,0)}
+.section-next{display:flex;justify-content:center;margin-top:clamp(2.2rem,4vw,3.2rem)}
+.section-next-btn{gap:.55rem;padding:.72rem 1.35rem;font-size:.84rem}
+.section-next-kicker{font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600;transition:color .35s var(--ease-soft)}
+.section-next-btn i{font-size:.78rem}
+.section-next-btn:hover .section-next-kicker{color:var(--copy)}
+.section-next-btn:hover i{transform:translate3d(3px,0,0)}
 [data-magnetic]{will-change:transform}
 
 /* selected work strip — the work is one click from the hero */
@@ -284,7 +290,7 @@ body.show-footer footer{display:block}
 
 /* print: all five tabs become one readable document */
 @media print{
-.site-nav,.scroll-progress,.motion-field,.hero-field,.hero-marquee,.skip,footer{display:none!important}
+.site-nav,.scroll-progress,.motion-field,.hero-field,.hero-marquee,.section-next,.skip,footer{display:none!important}
 body{background:#fff;color:#000}
 main{display:block}
 .tab-section{display:block!important;min-height:0;padding:0 0 1.6rem;page-break-inside:avoid}
@@ -385,6 +391,10 @@ a[href^="http"]::after{content:" (" attr(href) ")";font-size:.72em;color:#555;fo
                 </div>
             </div>
         </div>
+
+        <div class="section-next" data-hero style="--hd:940ms">
+            <a class="btn-hero btn-hero--ghost section-next-btn" href="#about" data-target="about"><span class="section-next-kicker">Next</span> About me <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
     </div>
 </section>
 
@@ -435,6 +445,10 @@ a[href^="http"]::after{content:" (" attr(href) ")";font-size:.72em;color:#555;fo
                 </ol>
             </div>
         </div>
+
+        <div class="section-next" data-reveal style="--d:360ms">
+            <a class="btn-hero btn-hero--ghost section-next-btn" href="#skills" data-target="skills"><span class="section-next-kicker">Next</span> Skills <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
     </div>
 </section>
 
@@ -469,6 +483,10 @@ a[href^="http"]::after{content:" (" attr(href) ")";font-size:.72em;color:#555;fo
         <div class="row g-3 g-lg-4 justify-content-center" data-stagger>
             <div class="col-6 col-md-4" data-reveal><div class="card-surface skill-card" data-tilt="0"><div class="skill-icon"><i class="fa-brands fa-git-alt" aria-hidden="true"></i></div><h3 class="skill-name">Git</h3><small>Branching, version control</small></div></div>
             <div class="col-6 col-md-4" data-reveal><div class="card-surface skill-card" data-tilt="0"><div class="skill-icon"><i class="fa-brands fa-github" aria-hidden="true"></i></div><h3 class="skill-name">GitHub Actions</h3><small>Build &amp; deploy CI</small></div></div>
+        </div>
+
+        <div class="section-next" data-reveal style="--d:360ms">
+            <a class="btn-hero btn-hero--ghost section-next-btn" href="#projects" data-target="projects"><span class="section-next-kicker">Next</span> Projects <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         </div>
     </div>
 </section>
@@ -537,6 +555,10 @@ a[href^="http"]::after{content:" (" attr(href) ")";font-size:.72em;color:#555;fo
                 </article>
             </div>
         </div>
+
+        <div class="section-next" data-reveal style="--d:360ms">
+            <a class="btn-hero btn-hero--ghost section-next-btn" href="#contact" data-target="contact"><span class="section-next-kicker">Next</span> Let's talk <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
     </div>
 </section>
 
@@ -553,6 +575,10 @@ a[href^="http"]::after{content:" (" attr(href) ")";font-size:.72em;color:#555;fo
             <a href="https://github.com/bereket-codes" target="_blank" rel="noopener noreferrer" class="contact-link-large" data-reveal><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
             <a href="https://www.linkedin.com/in/bereket-tadesse-17bbb8415" target="_blank" rel="noopener noreferrer" class="contact-link-large" data-reveal><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i> LinkedIn</a>
             <a href="https://t.me/Bk_tad" target="_blank" rel="noopener noreferrer" class="contact-link-large" data-reveal><i class="fa-brands fa-telegram" aria-hidden="true"></i> Telegram</a>
+        </div>
+
+        <div class="section-next" data-reveal style="--d:300ms">
+            <a class="btn-hero btn-hero--ghost section-next-btn" href="#home" data-target="home"><span class="section-next-kicker">Back to</span> Home <i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
         </div>
     </div>
 </section>
