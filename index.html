@@ -248,6 +248,10 @@ body.show-footer footer{display:block}
 @keyframes heroUp{from{opacity:0;transform:translate3d(0,22px,0)}to{opacity:1;transform:none}}
 
 @media (max-width:991.98px){
+/* softer, fading header on phones — a solid black bar over the warm hero reads as a seam */
+:root{--nav-h:64px}
+.site-nav{background:linear-gradient(180deg,rgba(13,12,10,.9) 0%,rgba(12,11,9,.7) 70%,rgba(10,10,10,.4) 100%);-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);border-bottom-color:transparent}
+.site-nav.is-scrolled{background:linear-gradient(180deg,rgba(12,11,9,.96) 0%,rgba(10,10,10,.86) 100%);border-bottom-color:var(--border)}
 .site-nav .navbar-collapse{padding-bottom:1rem}
 .nav-indicator{display:none}
 .nav-link{margin:.1rem 0}
