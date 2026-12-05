@@ -1,20 +1,19 @@
-name: ship
-on:
-  push:
-    paths:
-      - '.github/workflows/ship.yml'
+name: publish
+on: push
 permissions:
   contents: write
 jobs:
-  ping:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: ping
+      - name: assemble
+        run: python3 .ship/assemble.py
+      - name: commit
         run: |
-          echo ok > .ship-ping.txt
           git config user.name 'Bereket Tadesse'
           git config user.email 'tadessebereket779@gmail.com'
-          git add .ship-ping.txt
-          git commit -m 'chore: verify publish pipeline'
+          git rm -r --quiet .ship .github/workflows/ship.yml .ship-ping.txt
+          git add index.html
+          git commit -m 'Rebuild the hero as a problem-to-structure assembly'
           git push
