@@ -243,21 +243,28 @@ html:not(.js) body:has(.tab-section:target) .tab-section.active:not(:target){dis
 .about-rail span{display:block;font-size:.86rem;line-height:1.5;color:var(--muted)}
 
 /* ============ SKILLS ============ */
-.skills-group-label{font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;font-weight:700;color:var(--muted);margin:1.5rem 0 .8rem}
+.skills-ledger{border-bottom:1px solid var(--border)}
+.skill-band{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:1rem 2rem;align-items:center;padding:1.55rem 0;border-top:1px solid var(--border)}
+.skill-band-head{display:flex;flex-direction:column;gap:.2rem}
+.skill-band-index{font-size:.6rem;letter-spacing:.16em;font-weight:700;color:var(--accent-ink);font-variant-numeric:tabular-nums}
+.skill-band-title{font-size:1.02rem;font-weight:800;letter-spacing:-.015em;margin:0}
+.skill-band-count{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+.skill-list{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin:0;padding:0}
+.skill-list > li{flex:0 1 228px;min-width:0}
+.skill-card{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"icon name" "icon desc";align-items:center;column-gap:.8rem;border-radius:.9rem;padding:.7rem 1rem .7rem .7rem;text-align:left}
+.skill-icon{grid-area:icon;width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;margin:0;font-size:1.02rem;color:var(--accent-ink);background:var(--bg);transition:background .4s var(--ease-soft),color .4s var(--ease-soft),transform .6s var(--ease-spring),box-shadow .5s var(--ease-out-expo)}
+.skill-name{grid-area:name;font-weight:700;margin:0;font-size:.87rem;line-height:1.3;position:relative;z-index:1}
+.skill-card small{grid-area:desc;color:var(--muted);font-size:.72rem;line-height:1.35;position:relative;z-index:1}
 .card-surface{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--border);transition:transform .5s var(--ease-out-expo),border-color .45s var(--ease-soft),box-shadow .55s var(--ease-out-expo)}
 .card-surface::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;background:radial-gradient(240px circle at var(--mx,50%) var(--my,0%),rgba(200,169,126,.18),transparent 68%);opacity:0;transition:opacity .5s var(--ease-soft)}
 .card-surface:hover::before{opacity:1}
-.skill-card{height:100%;border-radius:1rem;padding:2rem 1rem 1.75rem;text-align:center}
 .skill-card:hover{transform:translate3d(0,-6px,0);border-color:rgba(200,169,126,.75);box-shadow:0 28px 46px -36px rgba(26,26,26,.75)}
-.skill-icon{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto .95rem;font-size:1.35rem;color:var(--accent-ink);background:var(--bg);transition:background .4s var(--ease-soft),color .4s var(--ease-soft),transform .6s var(--ease-spring),box-shadow .5s var(--ease-out-expo)}
 .skill-card:hover .skill-icon{background:var(--accent-ink);color:var(--on-accent);transform:translate3d(0,-2px,0) rotate(-5deg) scale(1.09);box-shadow:0 16px 26px -16px rgba(138,102,52,.95)}
-.skill-name{font-weight:700;margin-bottom:.15rem;font-size:.92rem;position:relative;z-index:1}
-.skill-card small{color:var(--muted);font-size:.75rem;position:relative;z-index:1}
 
 /* ============ PROJECTS ============ */
 .project-card{height:100%;border-radius:1.4rem;display:flex;flex-direction:column;transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translate3d(0,var(--lift,0px),0);transition:transform .45s var(--ease-out-expo),border-color .45s var(--ease-soft),box-shadow .55s var(--ease-out-expo)}
 .project-card:hover{--lift:-8px;border-color:rgba(200,169,126,.8);box-shadow:0 40px 70px -46px rgba(26,26,26,.85)}
-.project-image{position:relative;height:265px;overflow:hidden;background:var(--frame-grad)}
+.project-image{position:relative;height:222px;overflow:hidden;background:var(--frame-grad)}
 .project-image img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform 1.2s var(--ease-out-expo),filter .7s var(--ease-soft)}
 .project-card:hover .project-image img{transform:scale(1.06)}
 .project-image::after{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(26,26,26,.25),transparent 58%);opacity:0;transition:opacity .6s var(--ease-soft);pointer-events:none}
@@ -337,6 +344,11 @@ body.show-footer footer{display:block}
 .hero-marquee{max-width:100%}
 .hero-glow{filter:blur(34px)}
 .project-image{height:200px}
+.skill-band{grid-template-columns:1fr;gap:.85rem;padding:1.35rem 0}
+.skill-band-head{flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:.15rem .65rem}
+.skill-band-count{margin-left:auto}
+.skill-list{gap:.5rem}
+.skill-list > li{flex:1 1 150px}
 .about-rail{grid-template-columns:1fr}
 .about-note{grid-template-columns:1.7rem minmax(0,1fr);column-gap:.7rem}
 }
@@ -563,32 +575,52 @@ a[href^="http"]::after{content:" (" attr(href) ")";font-size:.72em;color:#555;fo
             <p class="text-muted mx-auto" data-reveal style="--d:240ms;max-width:560px;line-height:1.75">What I reach for every day — and what I'm still deepening.</p>
         </div>
 
-        <p class="skills-group-label text-center" data-reveal>Frontend</p>
-        <div class="row g-3 g-lg-4 justify-content-center" data-stagger>
-            <div class="col-6 col-md-4" data-reveal><div class="card-surface skill-card" data-tilt="0"><div class="skill-icon"><i class="fa-brands fa-react" aria-hidden="true"></i></div><h3 class="skill-name">React</h3><small>Components, hooks, state</small></div></div>
-            <div class="col-6 col-md-4" data-reveal><div class="card-surface skill-card" data-tilt="0"><div class="skill-icon"><i class="fa-solid fa-forward" aria-hidden="true"></i></div><h3 class="skill-name">Next.js</h3><small>App Router, server rendering</small></div></div>
-            <div class="col-6 col-md-4" data-reveal><div class="card-surface skill-card" data-tilt="0"><div class="skill-icon"><i class="fa-brands fa-js" aria-hidden="true"></i></div><h3 class="skill-name">JavaScript</h3><small>ES6+, DOM, APIs</small></div></div>
-            <div class="col-6 col-md-4" data-reveal><div class="card-surface skill-card" data-tilt="0"><div class="skill-icon"><i class="fa-brands fa-html5" aria-hidden="true"></i></div><h3 class="skill-name">HTML5</h3><small>Semantic markup</small></div></div>
-            <div class="col-6 col-md-4" data-reveal><div class="card-surface skill-card" data-tilt="0"><div class="skill-icon"><i class="fa-brands fa-css3-alt" aria-hidden="true"></i></div><h3 class="skill-name">CSS3</h3><small>Flexbox, Grid, motion</small></div></div>
-            <div class="col-6 col-md-4" data-reveal><div class="card-surface skill-card" data-tilt="0"><div class="skill-icon"><i class="fa-brands fa-bootstrap" aria-hidden="true"></i></div><h3 class="skill-name">Bootstrap 5</h3><small>Grid and components</small></div></div>
-            <div class="col-6 col-md-4" data-reveal><div class="card-surface skill-card" data-tilt="0"><div class="skill-icon"><i class="fa-solid fa-code" aria-hidden="true"></i></div><h3 class="skill-name">TypeScript</h3><small>Types, generics, safer refactors</small></div></div>
-            <div class="col-6 col-md-4" data-reveal><div class="card-surface skill-card" data-tilt="0"><div class="skill-icon"><i class="fa-solid fa-wind" aria-hidden="true"></i></div><h3 class="skill-name">Tailwind CSS</h3><small>Design tokens, responsive UI</small></div></div>
-        </div>
+        <div class="skills-ledger">
+            <div class="skill-band">
+                <div class="skill-band-head" data-reveal>
+                    <span class="skill-band-index">01</span>
+                    <h3 class="skill-band-title">Frontend</h3>
+                    <span class="skill-band-count">8 skills</span>
+                </div>
+                <ul class="skill-list" data-stagger>
+                    <li class="card-surface skill-card" data-tilt="0" data-reveal><div class="skill-icon"><i class="fa-brands fa-react" aria-hidden="true"></i></div><p class="skill-name">React</p><small>Components, hooks, state</small></li>
+                    <li class="card-surface skill-card" data-tilt="0" data-reveal><div class="skill-icon"><i class="fa-solid fa-forward" aria-hidden="true"></i></div><p class="skill-name">Next.js</p><small>App Router, server rendering</small></li>
+                    <li class="card-surface skill-card" data-tilt="0" data-reveal><div class="skill-icon"><i class="fa-brands fa-js" aria-hidden="true"></i></div><p class="skill-name">JavaScript</p><small>ES6+, DOM, APIs</small></li>
+                    <li class="card-surface skill-card" data-tilt="0" data-reveal><div class="skill-icon"><i class="fa-brands fa-html5" aria-hidden="true"></i></div><p class="skill-name">HTML5</p><small>Semantic markup</small></li>
+                    <li class="card-surface skill-card" data-tilt="0" data-reveal><div class="skill-icon"><i class="fa-brands fa-css3-alt" aria-hidden="true"></i></div><p class="skill-name">CSS3</p><small>Flexbox, Grid, motion</small></li>
+                    <li class="card-surface skill-card" data-tilt="0" data-reveal><div class="skill-icon"><i class="fa-brands fa-bootstrap" aria-hidden="true"></i></div><p class="skill-name">Bootstrap 5</p><small>Grid and components</small></li>
+                    <li class="card-surface skill-card" data-tilt="0" data-reveal><div class="skill-icon"><i class="fa-solid fa-code" aria-hidden="true"></i></div><p class="skill-name">TypeScript</p><small>Types, generics, safer refactors</small></li>
+                    <li class="card-surface skill-card" data-tilt="0" data-reveal><div class="skill-icon"><i class="fa-solid fa-wind" aria-hidden="true"></i></div><p class="skill-name">Tailwind CSS</p><small>Design tokens, responsive UI</small></li>
+                </ul>
+            </div>
 
-        <p class="skills-group-label text-center" data-reveal>Backend</p>
-        <div class="row g-3 g-lg-4 justify-content-center" data-stagger>
-            <div class="col-6 col-md-4" data-reveal><div class="card-surface skill-card" data-tilt="0"><div class="skill-icon"><i class="fa-brands fa-node-js" aria-hidden="true"></i></div><h3 class="skill-name">Node + Express</h3><small>APIs and middleware</small></div></div>
-            <div class="col-6 col-md-4" data-reveal><div class="card-surface skill-card" data-tilt="0"><div class="skill-icon"><i class="fa-solid fa-database" aria-hidden="true"></i></div><h3 class="skill-name">SQL</h3><small>Schemas, joins, transactions</small></div></div>
-            <div class="col-6 col-md-4" data-reveal><div class="card-surface skill-card" data-tilt="0"><div class="skill-icon"><i class="fa-solid fa-plug" aria-hidden="true"></i></div><h3 class="skill-name">REST APIs</h3><small>Routes, JSON, status codes</small></div></div>
-            <div class="col-6 col-md-4" data-reveal><div class="card-surface skill-card" data-tilt="0"><div class="skill-icon"><i class="fa-solid fa-server" aria-hidden="true"></i></div><h3 class="skill-name">Supabase</h3><small>Postgres, auth, storage, RLS</small></div></div>
-        </div>
+            <div class="skill-band">
+                <div class="skill-band-head" data-reveal>
+                    <span class="skill-band-index">02</span>
+                    <h3 class="skill-band-title">Backend</h3>
+                    <span class="skill-band-count">4 skills</span>
+                </div>
+                <ul class="skill-list" data-stagger>
+                    <li class="card-surface skill-card" data-tilt="0" data-reveal><div class="skill-icon"><i class="fa-brands fa-node-js" aria-hidden="true"></i></div><p class="skill-name">Node + Express</p><small>APIs and middleware</small></li>
+                    <li class="card-surface skill-card" data-tilt="0" data-reveal><div class="skill-icon"><i class="fa-solid fa-database" aria-hidden="true"></i></div><p class="skill-name">SQL</p><small>Schemas, joins, transactions</small></li>
+                    <li class="card-surface skill-card" data-tilt="0" data-reveal><div class="skill-icon"><i class="fa-solid fa-plug" aria-hidden="true"></i></div><p class="skill-name">REST APIs</p><small>Routes, JSON, status codes</small></li>
+                    <li class="card-surface skill-card" data-tilt="0" data-reveal><div class="skill-icon"><i class="fa-solid fa-server" aria-hidden="true"></i></div><p class="skill-name">Supabase</p><small>Postgres, auth, storage, RLS</small></li>
+                </ul>
+            </div>
 
-        <p class="skills-group-label text-center" data-reveal>Tools</p>
-        <div class="row g-3 g-lg-4 justify-content-center" data-stagger>
-            <div class="col-6 col-md-4" data-reveal><div class="card-surface skill-card" data-tilt="0"><div class="skill-icon"><i class="fa-brands fa-git-alt" aria-hidden="true"></i></div><h3 class="skill-name">Git</h3><small>Branching, version control</small></div></div>
-            <div class="col-6 col-md-4" data-reveal><div class="card-surface skill-card" data-tilt="0"><div class="skill-icon"><i class="fa-brands fa-github" aria-hidden="true"></i></div><h3 class="skill-name">GitHub Actions</h3><small>Build &amp; deploy CI</small></div></div>
-            <div class="col-6 col-md-4" data-reveal><div class="card-surface skill-card" data-tilt="0"><div class="skill-icon"><i class="fa-solid fa-bolt" aria-hidden="true"></i></div><h3 class="skill-name">Vite</h3><small>Fast builds and HMR</small></div></div>
-            <div class="col-6 col-md-4" data-reveal><div class="card-surface skill-card" data-tilt="0"><div class="skill-icon"><i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i></div><h3 class="skill-name">Vercel</h3><small>Preview and production deploys</small></div></div>
+            <div class="skill-band">
+                <div class="skill-band-head" data-reveal>
+                    <span class="skill-band-index">03</span>
+                    <h3 class="skill-band-title">Tools</h3>
+                    <span class="skill-band-count">4 skills</span>
+                </div>
+                <ul class="skill-list" data-stagger>
+                    <li class="card-surface skill-card" data-tilt="0" data-reveal><div class="skill-icon"><i class="fa-brands fa-git-alt" aria-hidden="true"></i></div><p class="skill-name">Git</p><small>Branching, version control</small></li>
+                    <li class="card-surface skill-card" data-tilt="0" data-reveal><div class="skill-icon"><i class="fa-brands fa-github" aria-hidden="true"></i></div><p class="skill-name">GitHub Actions</p><small>Build &amp; deploy CI</small></li>
+                    <li class="card-surface skill-card" data-tilt="0" data-reveal><div class="skill-icon"><i class="fa-solid fa-bolt" aria-hidden="true"></i></div><p class="skill-name">Vite</p><small>Fast builds and HMR</small></li>
+                    <li class="card-surface skill-card" data-tilt="0" data-reveal><div class="skill-icon"><i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i></div><p class="skill-name">Vercel</p><small>Preview and production deploys</small></li>
+                </ul>
+            </div>
         </div>
 
         <div class="section-next" data-reveal style="--d:360ms">
@@ -605,8 +637,8 @@ a[href^="http"]::after{content:" (" attr(href) ")";font-size:.72em;color:#555;fo
             <h2 class="section-title" id="projects-title" data-heading tabindex="-1" data-reveal style="--d:80ms">Featured<br>Projects</h2>
             <div class="section-line line-grow center" data-reveal style="--d:180ms"></div>
         </div>
-        <div class="row g-4 justify-content-center" data-stagger>
-            <div class="col-md-6" data-reveal>
+        <div class="row g-4 justify-content-center align-items-stretch" data-stagger>
+            <div class="col-12 col-lg-4" data-reveal>
                 <article class="card-surface project-card" data-tilt="5">
                     <div class="project-image">
                         <img src="TacticalGodfather.jpg" alt="Tactical Godfather lineup builder with a full XI on the pitch" width="1200" height="800" loading="lazy" decoding="async" data-fallback>
@@ -633,7 +665,7 @@ a[href^="http"]::after{content:" (" attr(href) ")";font-size:.72em;color:#555;fo
                     </div>
                 </article>
             </div>
-            <div class="col-md-6" data-reveal>
+            <div class="col-12 col-lg-4" data-reveal>
                 <article class="card-surface project-card" data-tilt="5">
                     <div class="project-image">
                         <img src="Flowguard.jpg" alt="FlowGuard landing page with its three-step allocation flow" width="1200" height="800" loading="lazy" decoding="async" data-fallback>
@@ -660,7 +692,7 @@ a[href^="http"]::after{content:" (" attr(href) ")";font-size:.72em;color:#555;fo
                     </div>
                 </article>
             </div>
-            <div class="col-md-6" data-reveal>
+            <div class="col-12 col-lg-4" data-reveal>
                 <article class="card-surface project-card" data-tilt="5">
                     <div class="project-image">
                         <img src="Archi.jpg" alt="Archi explore page with its warm dark hero and a grid of student portfolios" width="1200" height="800" loading="lazy" decoding="async" data-fallback>
