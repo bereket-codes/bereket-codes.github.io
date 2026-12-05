@@ -157,10 +157,10 @@ html:not(.js) body:has(.tab-section:target) .tab-section.active:not(:target){dis
 @keyframes livePulse{0%{box-shadow:0 0 0 0 rgba(200,169,126,.55)}70%{box-shadow:0 0 0 7px rgba(200,169,126,0)}100%{box-shadow:0 0 0 0 rgba(200,169,126,0)}}
 
 /* the name is the centrepiece — each word slides in from the right behind a mask, staggered */
-.hero-name{font-size:clamp(2.9rem,8.4vw,6.2rem);font-weight:800;letter-spacing:-.05em;line-height:1;margin:0;color:var(--text)}
+.hero-name{font-size:clamp(2.9rem,8.4vw,6.2rem);font-weight:800;letter-spacing:-.035em;line-height:1;margin:0;color:var(--text)}
 .hero-greet{display:block;font-size:clamp(1rem,1.5vw,1.12rem);font-weight:500;letter-spacing:.008em;line-height:1.45;color:#b3a99a;margin-bottom:clamp(.5rem,1.1vw,.75rem)}
 .name-line{display:block}
-.name-mask{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.02em .06em .16em;margin:-.02em -.06em -.16em}
+.name-mask{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.02em .1em .16em;margin:-.02em -.06em -.16em}
 .name-word{--nx:104%;display:inline-block;background-image:linear-gradient(180deg,#fdfbf5 0%,#f8f3e8 42%,#efe6d6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .js .name-word{transform:translate3d(var(--nx,0),0,0)}
 .js.hero-ready .name-word{animation:nameSlide 1.05s var(--ease-out-expo) var(--wd,0ms) forwards}
@@ -326,14 +326,14 @@ body.show-footer footer{display:block}
 .nav-indicator{display:none}
 .nav-link{margin:.1rem 0}
 .nav-cta{margin-top:.5rem;text-align:center}
-.hero-name{letter-spacing:-.045em}
+.hero-name{letter-spacing:-.03em}
 .about-media{height:auto;min-height:0}
 .about-media img,.about-fallback{flex:0 0 auto;height:clamp(300px,62vw,420px);object-position:center 20%}
 .about-rail{margin-top:1.6rem}
 }
 @media (max-width:767.98px){
 .hero-inner{padding-inline:20px}
-.hero-name{font-size:clamp(2.85rem,13vw,4.2rem);letter-spacing:-.04em}
+.hero-name{font-size:clamp(2.85rem,13vw,4.2rem);letter-spacing:-.025em}
 .name-line{display:flex;flex-direction:column;align-items:center;gap:.02em}
 .hero-actions{flex-direction:column;align-items:stretch;width:100%;max-width:320px;margin-inline:auto}
 .btn-hero{justify-content:center}
