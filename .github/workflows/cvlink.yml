@@ -1,0 +1,20 @@
+name: cvlink
+on: push
+permissions:
+  contents: write
+jobs:
+  cvlink:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fix
+        run: python3 fix_cv_link.py
+      - name: commit
+        run: |
+          set -e
+          git config user.name 'Bereket Tadesse'
+          git config user.email 'tadessebereket779@gmail.com'
+          git rm --quiet fix_cv_link.py .github/workflows/cvlink.yml
+          git add cv.pdf
+          git commit -m 'Correct the LinkedIn link box in the CV'
+          git push
