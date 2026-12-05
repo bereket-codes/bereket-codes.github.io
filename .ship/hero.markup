@@ -1,0 +1,101 @@
+<!-- HOME · the greeting -->
+<section id="home" class="tab-section active" aria-labelledby="home-title">
+    <div class="hero-atmos" aria-hidden="true"><span class="hero-glow"></span></div>
+
+    <div class="container hero-inner">
+        <div class="hero-grid">
+            <div class="hero-copy">
+                <p class="hero-badge" data-hero style="--hd:60ms"><span class="live-dot"></span> Open to opportunities</p>
+
+                <h1 class="hero-name" id="home-title" data-heading tabindex="-1">
+                    <span class="hero-greet" data-hero style="--hd:150ms">Hi, I’m</span>
+                    <span class="name-line">
+                        <span class="name-mask"><span class="name-word" style="--wd:300ms">Bereket</span></span>
+                        <span class="name-mask"><span class="name-word" style="--wd:420ms">Tadesse</span></span>
+                    </span>
+                </h1>
+
+                <span class="hero-rule" aria-hidden="true"></span>
+
+                <p class="hero-role" data-hero style="--hd:1200ms">Junior full stack developer in Addis Ababa</p>
+                <p class="hero-subtitle" data-hero style="--hd:1300ms">I love fixing problems — and building things that make a difference.</p>
+
+                <div class="hero-actions" data-hero style="--hd:1400ms">
+                    <button class="btn-hero btn-hero--solid" data-magnetic data-target="projects"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> View my work</button>
+                    <a class="btn-hero btn-hero--ghost" href="cv.pdf" download="Bereket-Tadesse-CV.pdf" data-magnetic><i class="fa-solid fa-download" aria-hidden="true"></i> Download CV</a>
+                </div>
+            </div>
+
+            <div class="hero-visual" aria-hidden="true">
+                <svg class="schematic" viewBox="0 0 480 480" xmlns="http://www.w3.org/2000/svg" role="presentation" focusable="false">
+                    <g class="schematic-links" fill="none" stroke="currentColor" stroke-width="1">
+                        <path class="schematic-link" pathLength="1" style="--lt:0ms" d="M86 99L399 102"/>
+                        <path class="schematic-link" pathLength="1" style="--lt:80ms" d="M399 102L392 395"/>
+                        <path class="schematic-link" pathLength="1" style="--lt:160ms" d="M392 395L90 399"/>
+                        <path class="schematic-link" pathLength="1" style="--lt:240ms" d="M90 399L86 99"/>
+                        <path class="schematic-link" pathLength="1" style="--lt:140ms" d="M272 89L96 265"/>
+                        <path class="schematic-link" pathLength="1" style="--lt:220ms" d="M213 387L380 210"/>
+                    </g>
+                    <g class="schematic-bp" fill="none" stroke="currentColor" stroke-width="1" style="--bo:.34" stroke-dasharray="2 8">
+                        <rect x="80" y="80" width="320" height="320"/>
+                    </g>
+                    <g class="schematic-pieces" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square">
+                        <path class="piece" style="--ox:152px;--oy:152px;--sx:-66px;--sy:-53px;--sr:-9deg;--pt:120ms" d="M96 208V96H208"/>
+                        <path class="piece" style="--ox:328px;--oy:152px;--sx:71px;--sy:-50px;--sr:11deg;--pt:160ms" d="M272 96H384V208"/>
+                        <path class="piece" style="--ox:328px;--oy:328px;--sx:64px;--sy:67px;--sr:-8deg;--pt:200ms" d="M384 272V384H272"/>
+                        <path class="piece" style="--ox:152px;--oy:328px;--sx:-62px;--sy:71px;--sr:10deg;--pt:240ms" d="M208 384H96V272"/>
+                        <path class="piece" style="--ox:240px;--oy:153px;--sx:32px;--sy:-64px;--sr:15deg;--pt:280ms" d="M240 204V114M234 102H246V114H234Z"/>
+                        <path class="piece" style="--ox:240px;--oy:327px;--sx:-27px;--sy:60px;--sr:-13deg;--pt:300ms" d="M240 276V366M234 366H246V378H234Z"/>
+                        <path class="piece" style="--ox:153px;--oy:240px;--sx:-57px;--sy:25px;--sr:12deg;--pt:320ms" d="M204 240H114M102 234V246H114V234Z"/>
+                        <path class="piece" style="--ox:327px;--oy:240px;--sx:53px;--sy:-30px;--sr:-10deg;--pt:340ms" d="M276 240H366M366 234H378V246H366Z"/>
+                        <rect class="piece" style="--ox:240px;--oy:240px;--sx:22px;--sy:-34px;--sr:45deg;--ss:.7;--pt:360ms" x="210" y="210" width="60" height="60"/>
+                    </g>
+                    <rect class="schematic-dot" x="233" y="233" width="14" height="14" fill="currentColor" style="--bo:1;--bt:200ms"/>
+                </svg>
+            </div>
+        </div>
+
+        <p class="hero-work" data-hero style="--hd:1500ms">
+            <span class="hero-work-label">Selected work</span>
+            <a href="#projects" data-target="projects">Archi</a>
+            <a href="#projects" data-target="projects">Tactical Godfather</a>
+            <a href="#projects" data-target="projects">FlowGuard</a>
+        </p>
+
+        <div class="hero-marquee" data-hero style="--hd:1600ms">
+            <div class="marquee-track">
+                <div class="marquee-group">
+                    <span class="chip"><i class="fa-brands fa-html5" aria-hidden="true"></i> HTML5</span>
+                    <span class="chip"><i class="fa-brands fa-css3-alt" aria-hidden="true"></i> CSS3</span>
+                    <span class="chip"><i class="fa-brands fa-js" aria-hidden="true"></i> JavaScript</span>
+                    <span class="chip"><i class="fa-brands fa-react" aria-hidden="true"></i> React</span>
+                    <span class="chip"><i class="fa-solid fa-code" aria-hidden="true"></i> TypeScript</span>
+                    <span class="chip"><i class="fa-solid fa-wind" aria-hidden="true"></i> Tailwind</span>
+                    <span class="chip"><i class="fa-solid fa-server" aria-hidden="true"></i> Supabase</span>
+                    <span class="chip"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Vite</span>
+                    <span class="chip"><i class="fa-brands fa-bootstrap" aria-hidden="true"></i> Bootstrap</span>
+                    <span class="chip"><i class="fa-solid fa-paintbrush" aria-hidden="true"></i> UI/UX</span>
+                    <span class="chip"><i class="fa-brands fa-git-alt" aria-hidden="true"></i> Git</span>
+                </div>
+                <div class="marquee-group" aria-hidden="true">
+                    <span class="chip"><i class="fa-brands fa-html5"></i> HTML5</span>
+                    <span class="chip"><i class="fa-brands fa-css3-alt"></i> CSS3</span>
+                    <span class="chip"><i class="fa-brands fa-js"></i> JavaScript</span>
+                    <span class="chip"><i class="fa-brands fa-react"></i> React</span>
+                    <span class="chip"><i class="fa-solid fa-code"></i> TypeScript</span>
+                    <span class="chip"><i class="fa-solid fa-wind"></i> Tailwind</span>
+                    <span class="chip"><i class="fa-solid fa-server"></i> Supabase</span>
+                    <span class="chip"><i class="fa-solid fa-bolt"></i> Vite</span>
+                    <span class="chip"><i class="fa-brands fa-bootstrap"></i> Bootstrap</span>
+                    <span class="chip"><i class="fa-solid fa-paintbrush"></i> UI/UX</span>
+                    <span class="chip"><i class="fa-brands fa-git-alt"></i> Git</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-next" data-hero style="--hd:1700ms">
+            <a class="btn-hero btn-hero--ghost section-next-btn" href="#about" data-target="about"><span class="section-next-kicker">Next</span> About me <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+    </div>
+</section>
+
