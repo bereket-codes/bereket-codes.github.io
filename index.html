@@ -161,7 +161,7 @@ html:not(.js) body:has(.tab-section:target) .tab-section.active:not(:target){dis
 .hero-greet{display:block;font-size:clamp(1rem,1.5vw,1.12rem);font-weight:500;letter-spacing:.008em;line-height:1.45;color:#b3a99a;margin-bottom:clamp(.5rem,1.1vw,.75rem)}
 .name-line{display:block}
 .name-mask{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.02em .06em .16em;margin:-.02em -.06em -.16em}
-.name-word{--nx:104%;display:inline-block;background-image:linear-gradient(180deg,#fdf4e3 0%,#f4e2c2 38%,#e5c9a0 70%,#d0b184 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.name-word{--nx:104%;display:inline-block;background-image:linear-gradient(180deg,#fdfbf5 0%,#f8f3e8 42%,#efe6d6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .js .name-word{transform:translate3d(var(--nx,0),0,0)}
 .js.hero-ready .name-word{animation:nameSlide 1.05s var(--ease-out-expo) var(--wd,0ms) forwards}
 @keyframes nameSlide{from{transform:translate3d(var(--nx,0),0,0)}to{transform:translate3d(0,0,0)}}
@@ -356,7 +356,7 @@ body.show-footer footer{display:block}
 *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
 .name-word,.hero-greet,.hero-rule{animation:none!important;transform:none!important;opacity:1!important}
 .live-dot,.hero-glow{animation:none!important;opacity:1!important}
-.name-word{background-image:none!important;color:var(--accent-ink)!important;-webkit-text-fill-color:var(--accent-ink)!important}
+.name-word{background-image:none!important;color:#f7f2e7!important;-webkit-text-fill-color:#f7f2e7!important}
 [data-hero]{opacity:1!important;transform:none!important;filter:none!important}
 .schematic .piece{opacity:1!important;transform:none!important;animation:none!important}
 .schematic-links,.schematic-link,.schematic-noise{display:none!important}
@@ -641,6 +641,33 @@ a[href^="http"]::after{content:" (" attr(href) ")";font-size:.72em;color:#555;fo
             <div class="col-12 col-lg-4" data-reveal>
                 <article class="card-surface project-card" data-tilt="5">
                     <div class="project-image">
+                        <img src="Archi.jpg" alt="Archi explore page with its warm dark hero and a grid of student portfolios" width="1200" height="800" loading="lazy" decoding="async" data-fallback>
+                        <div class="placeholder-icon"><i class="fa-solid fa-building-columns" aria-hidden="true"></i></div>
+                    </div>
+                    <div class="project-body">
+                        <div class="project-head">
+                            <h3 class="project-name">Archi</h3>
+                            <span class="project-date">Dec 2026</span>
+                        </div>
+                        <p class="project-summary flex-grow-1">A portfolio platform for architecture students, built because a PDF portfolio says nothing about how a building feels. Accounts and uploads are real, and each profile picks one of five genuinely different layouts — then edits it in a studio with draft, preview and publish, so nothing goes live half-finished.</p>
+                        <ul class="project-specs">
+                            <li>Five portfolio layouts</li>
+                            <li>Draft, preview, publish</li>
+                            <li>Supabase auth and uploads</li>
+                        </ul>
+                        <div class="project-tags">
+                            <span class="project-tag">React</span><span class="project-tag">TypeScript</span><span class="project-tag">Tailwind</span><span class="project-tag">Supabase</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://archi-portfolio-tan.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-project">Open Archi <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                            <a href="https://github.com/bereket-codes/archi-portfolio" target="_blank" rel="noopener noreferrer" class="link-project">View code <i class="fa-brands fa-github" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            <div class="col-12 col-lg-4" data-reveal>
+                <article class="card-surface project-card" data-tilt="5">
+                    <div class="project-image">
                         <img src="TacticalGodfather.jpg" alt="Tactical Godfather lineup builder with a full XI on the pitch" width="1200" height="800" loading="lazy" decoding="async" data-fallback>
                         <div class="placeholder-icon"><i class="fa-solid fa-futbol" aria-hidden="true"></i></div>
                     </div>
@@ -688,33 +715,6 @@ a[href^="http"]::after{content:" (" attr(href) ")";font-size:.72em;color:#555;fo
                         <div class="project-links">
                             <a href="https://bereket-codes.github.io/FlowGuard/" target="_blank" rel="noopener noreferrer" class="btn-project">Open FlowGuard <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
                             <a href="https://github.com/bereket-codes/FlowGuard" target="_blank" rel="noopener noreferrer" class="link-project">View code <i class="fa-brands fa-github" aria-hidden="true"></i></a>
-                        </div>
-                    </div>
-                </article>
-            </div>
-            <div class="col-12 col-lg-4" data-reveal>
-                <article class="card-surface project-card" data-tilt="5">
-                    <div class="project-image">
-                        <img src="Archi.jpg" alt="Archi explore page with its warm dark hero and a grid of student portfolios" width="1200" height="800" loading="lazy" decoding="async" data-fallback>
-                        <div class="placeholder-icon"><i class="fa-solid fa-building-columns" aria-hidden="true"></i></div>
-                    </div>
-                    <div class="project-body">
-                        <div class="project-head">
-                            <h3 class="project-name">Archi</h3>
-                            <span class="project-date">Dec 2026</span>
-                        </div>
-                        <p class="project-summary flex-grow-1">A portfolio platform for architecture students, built because a PDF portfolio says nothing about how a building feels. Accounts and uploads are real, and each profile picks one of five genuinely different layouts — then edits it in a studio with draft, preview and publish, so nothing goes live half-finished.</p>
-                        <ul class="project-specs">
-                            <li>Five portfolio layouts</li>
-                            <li>Draft, preview, publish</li>
-                            <li>Supabase auth and uploads</li>
-                        </ul>
-                        <div class="project-tags">
-                            <span class="project-tag">React</span><span class="project-tag">TypeScript</span><span class="project-tag">Tailwind</span><span class="project-tag">Supabase</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://archi-portfolio-tan.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-project">Open Archi <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                            <a href="https://github.com/bereket-codes/archi-portfolio" target="_blank" rel="noopener noreferrer" class="link-project">View code <i class="fa-brands fa-github" aria-hidden="true"></i></a>
                         </div>
                     </div>
                 </article>
