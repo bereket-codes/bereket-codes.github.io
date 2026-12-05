@@ -161,7 +161,7 @@ html:not(.js) body:has(.tab-section:target) .tab-section.active:not(:target){dis
 .hero-greet{display:block;font-size:clamp(1rem,1.5vw,1.12rem);font-weight:500;letter-spacing:.008em;line-height:1.45;color:#b3a99a;margin-bottom:clamp(.5rem,1.1vw,.75rem)}
 .name-line{display:block}
 .name-mask{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.02em .1em .16em;margin:-.02em -.06em -.16em}
-.name-word{--nx:104%;display:inline-block;background-image:linear-gradient(180deg,#fdfbf5 0%,#f8f3e8 42%,#efe6d6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.name-word{--nx:104%;display:inline-block;background-image:linear-gradient(180deg,#f3efe7 0%,#ecdfc4 52%,#e0bd8b 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .js .name-word{transform:translate3d(var(--nx,0),0,0)}
 .js.hero-ready .name-word{animation:nameSlide 1.05s var(--ease-out-expo) var(--wd,0ms) forwards}
 @keyframes nameSlide{from{transform:translate3d(var(--nx,0),0,0)}to{transform:translate3d(0,0,0)}}
@@ -356,7 +356,7 @@ body.show-footer footer{display:block}
 *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
 .name-word,.hero-greet,.hero-rule{animation:none!important;transform:none!important;opacity:1!important}
 .live-dot,.hero-glow{animation:none!important;opacity:1!important}
-.name-word{background-image:none!important;color:#f7f2e7!important;-webkit-text-fill-color:#f7f2e7!important}
+.name-word{background-image:none!important;color:#ecdcc0!important;-webkit-text-fill-color:#ecdcc0!important}
 [data-hero]{opacity:1!important;transform:none!important;filter:none!important}
 .schematic .piece{opacity:1!important;transform:none!important;animation:none!important}
 .schematic-links,.schematic-link,.schematic-noise{display:none!important}
@@ -522,7 +522,7 @@ a[href^="http"]::after{content:" (" attr(href) ")";font-size:.72em;color:#555;fo
         <div class="row g-4 g-lg-5 align-items-center">
             <div class="col-lg-5">
                 <figure class="about-media media-frame" data-reveal style="--d:120ms">
-                    <img src="me.jpg" alt="Bereket Tadesse, full stack developer" width="800" height="1000" decoding="async" data-fallback>
+                    <img src="me.jpg" alt="Bereket Tadesse, full stack developer" width="800" height="1200" decoding="async" data-fallback>
                     <div class="media-fallback about-fallback"><span>BT</span></div>
                     <figcaption class="about-caption">Addis Ababa · Class of 2026</figcaption>
                 </figure>
