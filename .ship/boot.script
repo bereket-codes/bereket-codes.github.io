@@ -1,0 +1,17 @@
+<script>
+document.documentElement.classList.add('js');
+(function () {
+    var root = document.documentElement, done = false;
+    function ready() { if (!done) { done = true; root.classList.add('hero-ready'); } }
+    if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+        document.fonts.ready.then(ready);
+    }
+    setTimeout(ready, 600);
+})();
+setTimeout(function () {
+    if (!window.__pfReady) {
+        document.documentElement.classList.remove('js');
+        document.documentElement.classList.add('hero-ready');
+    }
+}, 2500);
+</script>

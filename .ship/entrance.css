@@ -1,0 +1,5 @@
+/* hero entrance — one shared, cinematic timing scale */
+.js [data-hero]{opacity:0;transform:translate3d(0,14px,0)}
+.js.hero-ready [data-hero]{animation:heroUp .95s var(--ease-out-expo) var(--hd,0ms) forwards}
+@keyframes heroUp{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
+

@@ -1,0 +1,12 @@
+@media (prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+.wi,.grad,.name-word,.hero-greet,.hero-rule{animation:none!important;transform:none!important;opacity:1!important}
+.live-dot,.hero-glow{animation:none!important;opacity:1!important}
+.name-word{background-image:none!important;color:var(--accent-ink)!important;-webkit-text-fill-color:var(--accent-ink)!important}
+[data-hero]{opacity:1!important;transform:none!important;filter:none!important}
+.schematic .piece{opacity:1!important;transform:none!important;animation:none!important}
+.schematic-links,.schematic-link,.schematic-noise{display:none!important}
+.schematic-bp{opacity:var(--bo,.3)!important;animation:none!important}
+.schematic-dot{opacity:1!important;transform:none!important;animation:none!important}
+.js [data-reveal],.js [data-reveal].line-grow{opacity:1!important;transform:none!important}
+}

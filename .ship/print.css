@@ -1,0 +1,18 @@
+/* print: all five tabs become one readable document */
+@media print{
+.site-nav,.scroll-progress,.hero-atmos,.hero-marquee,.hero-visual,.section-next,.skip,footer{display:none!important}
+#home{background:#fff!important;color:#000!important}
+.hero-role,.hero-subtitle,.hero-badge,.hero-greet,.hero-work a,.hero-work-label{color:#000!important}
+.hero-name{color:#111!important}
+.name-word{background:none!important;color:#8a6634!important;-webkit-text-fill-color:#8a6634!important;transform:none!important;animation:none!important}
+body{background:#fff;color:#000}
+main{display:block}
+.tab-section{display:block!important;min-height:0;padding:0 0 1.6rem;page-break-inside:avoid}
+.js [data-reveal],[data-hero],.wi,.grad,.name-word{opacity:1!important;transform:none!important;animation:none!important}
+.grad{background:none!important;color:var(--accent-ink)!important;-webkit-text-fill-color:currentColor!important}
+.media-frame,.card-surface,.project-card{box-shadow:none!important;border:1px solid #ccc!important;transform:none!important}
+.project-image{height:150px}
+.contact-link-large,.btn-hero--solid{background:#fff!important;color:#000!important;border:1px solid #999!important}
+.btn-project{background:#fff!important;color:#000!important;border:1px solid #999!important}
+a[href^="http"]::after{content:" (" attr(href) ")";font-size:.72em;color:#555;font-weight:400}
+}
