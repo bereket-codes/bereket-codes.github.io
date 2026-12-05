@@ -1,0 +1,22 @@
+name: polish
+on: push
+permissions:
+  contents: write
+jobs:
+  polish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply
+        run: |
+          set -e
+          git apply --recount --ignore-whitespace --whitespace=nowarn polish.patch
+          test "$(git hash-object index.html)" = "489e1655e8e81bf303c5755d7117695fd50dadf8"
+      - name: commit
+        run: |
+          git config user.name 'Bereket Tadesse'
+          git config user.email 'tadessebereket779@gmail.com'
+          git rm --quiet polish.patch .github/workflows/polish.yml
+          git add index.html
+          git commit -m 'Polish the hero, the skills grid and small screens'
+          git push

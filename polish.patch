@@ -1,0 +1,77 @@
+--- a/index.html
++++ b/index.html
+@@ -142,19 +142,16 @@
+ .js .schematic .piece{opacity:0;transform:translate(var(--sx,0),var(--sy,0)) rotate(var(--sr,0deg)) scale(var(--ss,1))}
+ .js .schematic-link{stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
+ .js .schematic-bp,.js .schematic-dot{opacity:0}
+-.js.hero-ready .schematic .piece{animation:pieceAssemble 10s linear var(--pt,0ms) infinite}
+-.js.hero-ready .schematic-link{animation:linkDraw 10s linear var(--lt,0ms) infinite}
+-.js.hero-ready .schematic-bp{animation:bpFade 10s linear var(--bt,0ms) infinite}
+-.js.hero-ready .schematic-dot{animation:dotSettle 10s linear var(--bt,0ms) infinite}
++.js.hero-ready .schematic .piece{animation:pieceAssemble 3.4s linear var(--pt,0ms) forwards}
++.js.hero-ready .schematic-link{animation:linkDraw 3.4s linear var(--lt,0ms) forwards}
++.js.hero-ready .schematic-bp{animation:bpFade 3.4s linear var(--bt,0ms) forwards}
++.js.hero-ready .schematic-dot{animation:dotSettle 3.4s linear var(--bt,0ms) forwards}
+ .schematic-dot{transform-box:view-box;transform-origin:240px 240px;filter:drop-shadow(0 0 5px rgba(200,169,126,.55))}
+-@keyframes pieceAssemble{0%{opacity:0}2.4%{opacity:.36}11%{opacity:.36}13.5%{opacity:.42;transform:translate(var(--sx,0),var(--sy,0)) rotate(var(--sr,0deg)) scale(var(--ss,1));animation-timing-function:cubic-bezier(.45,.03,.2,1)}26%{opacity:1;transform:translate(0,0) rotate(0deg) scale(1)}88%{opacity:1;transform:translate(0,0) rotate(0deg) scale(1)}96%{opacity:0;transform:translate(0,0) rotate(0deg) scale(1)}100%{opacity:0;transform:translate(0,0) rotate(0deg) scale(1)}}
+-@keyframes linkDraw{0%{opacity:0;stroke-dashoffset:1}4%{opacity:.6}11%{opacity:.6;stroke-dashoffset:0}14%{opacity:.4;stroke-dashoffset:0}18%,100%{opacity:0;stroke-dashoffset:0}}
+-@keyframes bpFade{0%,21%{opacity:0}26%{opacity:var(--bo,.34)}88%{opacity:var(--bo,.34)}96%,100%{opacity:0}}
+-@keyframes dotSettle{0%,21%{opacity:0;transform:scale(1.9)}26%{opacity:1;transform:scale(1)}88%{opacity:1;transform:scale(1)}96%,100%{opacity:0;transform:scale(1)}}
+-
+-.hero-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.42rem .95rem;border-radius:999px;border:1px solid rgba(200,169,126,.24);background:rgba(255,255,255,.03);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-size:.62rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:clamp(1.5rem,3vw,2.3rem)}
+-.live-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:livePulse 2.8s ease-out infinite}
+-@keyframes livePulse{0%{box-shadow:0 0 0 0 rgba(200,169,126,.55)}70%{box-shadow:0 0 0 7px rgba(200,169,126,0)}100%{box-shadow:0 0 0 0 rgba(200,169,126,0)}}
++@keyframes pieceAssemble{0%{opacity:0}2.4%{opacity:.36}11%{opacity:.36}13.5%{opacity:.42;transform:translate(var(--sx,0),var(--sy,0)) rotate(var(--sr,0deg)) scale(var(--ss,1));animation-timing-function:cubic-bezier(.45,.03,.2,1)}26%,100%{opacity:1;transform:translate(0,0) rotate(0deg) scale(1)}}
++@keyframes linkDraw{0%{opacity:0;stroke-dashoffset:1}4%{opacity:.6}11%{opacity:.6;stroke-dashoffset:0}14%{opacity:.45;stroke-dashoffset:0}16%,100%{opacity:0;stroke-dashoffset:0}}
++@keyframes bpFade{0%,21%{opacity:0}26%,100%{opacity:var(--bo,.34)}}
++@keyframes dotSettle{0%,21%{opacity:0;transform:scale(1.9)}26%,100%{opacity:1;transform:scale(1)}}
++
+ 
+ /* the name is the centrepiece — each word slides in from the right behind a mask, staggered */
+ .hero-name{font-size:clamp(2.9rem,8.4vw,6.2rem);font-weight:800;letter-spacing:-.035em;line-height:1;margin:0;color:var(--text)}
+@@ -249,8 +246,9 @@
+ .skill-band-index{font-size:.6rem;letter-spacing:.16em;font-weight:700;color:var(--accent-ink);font-variant-numeric:tabular-nums}
+ .skill-band-title{font-size:1.02rem;font-weight:800;letter-spacing:-.015em;margin:0}
+ .skill-band-count{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+-.skill-list{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin:0;padding:0}
+-.skill-list > li{flex:0 1 228px;min-width:0}
++.skill-list{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(228px,1fr));gap:.6rem;margin:0;padding:0}
++.skill-list > li{min-width:0}
++.skill-card{height:100%}
+ .skill-card{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"icon name" "icon desc";align-items:center;column-gap:.8rem;border-radius:.9rem;padding:.7rem 1rem .7rem .7rem;text-align:left}
+ .skill-icon{grid-area:icon;width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;margin:0;font-size:1.02rem;color:var(--accent-ink);background:var(--bg);transition:background .4s var(--ease-soft),color .4s var(--ease-soft),transform .6s var(--ease-spring),box-shadow .5s var(--ease-out-expo)}
+ .skill-name{grid-area:name;font-weight:700;margin:0;font-size:.87rem;line-height:1.3;position:relative;z-index:1}
+@@ -355,7 +353,7 @@
+ @media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+ .name-word,.hero-greet,.hero-rule{animation:none!important;transform:none!important;opacity:1!important}
+-.live-dot,.hero-glow{animation:none!important;opacity:1!important}
++.brand-dot,.hero-glow{animation:none!important;opacity:1!important}
+ .name-word{background-image:none!important;color:#ecdcc0!important;-webkit-text-fill-color:#ecdcc0!important}
+ [data-hero]{opacity:1!important;transform:none!important;filter:none!important}
+ .schematic .piece{opacity:1!important;transform:none!important;animation:none!important}
+@@ -366,10 +364,15 @@
+ }
+ 
+ /* print: all five tabs become one readable document */
++@media (max-width:575.98px){
++.hero-marquee{display:none}
++.schematic{width:min(68vw,260px)}
++.hero-visual{margin-top:.9rem}
++}
+ @media print{
+ .site-nav,.scroll-progress,.hero-atmos,.hero-marquee,.hero-visual,.section-next,.skip,footer{display:none!important}
+ #home{background:#fff!important;color:#000!important}
+-.hero-role,.hero-subtitle,.hero-badge,.hero-greet,.hero-work a,.hero-work-label{color:#000!important}
++.hero-role,.hero-subtitle,.hero-greet,.hero-work a,.hero-work-label{color:#000!important}
+ .hero-name{color:#111!important}
+ .name-word{background:none!important;color:#8a6634!important;-webkit-text-fill-color:#8a6634!important;transform:none!important;animation:none!important}
+ body{background:#fff;color:#000}
+@@ -417,7 +420,6 @@
+     <div class="container hero-inner">
+         <div class="hero-grid">
+             <div class="hero-copy">
+-                <p class="hero-badge" data-hero style="--hd:60ms"><span class="live-dot"></span> Open to opportunities</p>
+ 
+                 <h1 class="hero-name" id="home-title" data-heading tabindex="-1">
+                     <span class="hero-greet" data-hero style="--hd:150ms">Hi, I’m</span>
