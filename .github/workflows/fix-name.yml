@@ -1,0 +1,22 @@
+name: fix-name
+on: push
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fix
+        run: |
+          set -e
+          python3 fix_name.py
+          test "$(git hash-object index.html)" = "6ab7658772dd77851a26fa0d2627ce195ddee2b9"
+      - name: commit
+        run: |
+          git config user.name 'Bereket Tadesse'
+          git config user.email 'tadessebereket779@gmail.com'
+          git rm --quiet fix_name.py .github/workflows/fix-name.yml
+          git add index.html
+          git commit -m 'Give the hero name room at the end of the line'
+          git push
