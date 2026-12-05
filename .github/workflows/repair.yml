@@ -1,0 +1,19 @@
+name: repair
+on: push
+permissions:
+  contents: write
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: repair
+        run: python3 apply_fix.py
+      - name: commit
+        run: |
+          git config user.name 'Bereket Tadesse'
+          git config user.email 'tadessebereket779@gmail.com'
+          git rm --quiet apply_fix.py .github/workflows/repair.yml
+          git add index.html
+          git commit -m 'Restore section reveals and drop retired hero code'
+          git push
