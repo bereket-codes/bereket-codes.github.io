@@ -1,0 +1,19 @@
+name: hero cleanup
+on: push
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch, verify, commit
+        run: |
+          test "$(git hash-object index.html)" = "a01c00d2796bc8a5b6b946f1ed3eb74425ab326c"
+          python3 hero_cleanup.py
+          git rm --quiet hero_cleanup.py .github/workflows/hero-cleanup.yml
+          git config user.name "bereket-codes"
+          git config user.email "tadessebereket779@gmail.com"
+          git add index.html
+          git commit -m "Align the schematic diagonals and fade the loop out cleanly"
+          git push
