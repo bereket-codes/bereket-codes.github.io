@@ -1,0 +1,22 @@
+name: polish
+on: push
+permissions:
+  contents: write
+jobs:
+  polish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: polish
+        run: |
+          set -e
+          python3 polish.py
+          test "$(git hash-object index.html)" = "6e0f79a6db20d867390857da35564a2d4a2504b8"
+      - name: commit
+        run: |
+          git config user.name 'Bereket Tadesse'
+          git config user.email 'tadessebereket779@gmail.com'
+          git rm --quiet polish.py .github/workflows/polish.yml
+          git add index.html
+          git commit -m 'Centre the skill chips and settle the caption and chip colours'
+          git push
