@@ -1,0 +1,43 @@
+name: habeshacart image 2
+on: push
+permissions:
+  contents: write
+jobs:
+  shot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Playwright chromium
+        run: |
+          npm init -y >/dev/null
+          npm i playwright@1.48.0 >/dev/null
+          npx playwright install --with-deps chromium
+      - name: Capture the storefront
+        run: |
+          cat > shot.js <<'JS'
+          const { chromium } = require('playwright');
+          (async () => {
+            const browser = await chromium.launch();
+            const page = await browser.newPage({ viewport: { width: 450, height: 300 }, deviceScaleFactor: 2 });
+            await page.goto('https://bereket-codes.github.io/habeshacart/', { waitUntil: 'domcontentloaded', timeout: 30000 });
+            await page.waitForTimeout(3000);
+            await page.screenshot({ path: 'Habeshacart.jpg', type: 'jpeg', quality: 82 });
+            await browser.close();
+          })();
+          JS
+          node shot.js
+          test "$(stat -c%s Habeshacart.jpg)" -gt 5000
+          sed -i 's|alt="HabeshaCart storefront with birr pricing and a live cart total" width="900" height="506"|alt="HabeshaCart storefront with birr pricing and a live cart total" width="900" height="600"|' index.html
+          grep -q 'width="900" height="600"' index.html
+      - name: Commit and clean up
+        run: |
+          rm -f shot.js package.json package-lock.json
+          git rm --quiet .github/workflows/habeshacart-image-2.yml
+          git config user.name "bereket-codes"
+          git config user.email "tadessebereket779@gmail.com"
+          git add Habeshacart.jpg index.html
+          git commit -m "Match the HabeshaCart capture to the card's aspect ratio"
+          git push
