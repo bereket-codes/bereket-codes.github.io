@@ -1,0 +1,19 @@
+name: about built
+on: push
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch, verify, commit
+        run: |
+          test "$(git hash-object index.html)" = "a1cac169f93a3e93ca86f021c7287738ef64e748"
+          python3 about_built.py
+          git rm --quiet about_built.py .github/workflows/about-built.yml
+          git config user.name "bereket-codes"
+          git config user.email "tadessebereket779@gmail.com"
+          git add index.html
+          git commit -m "List all built projects in the About rail"
+          git push
