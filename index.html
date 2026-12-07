@@ -142,15 +142,24 @@ html:not(.js) body:has(.tab-section:target) .tab-section.active:not(:target){dis
 .js .schematic .piece{opacity:0;transform:translate(var(--sx,0),var(--sy,0)) rotate(var(--sr,0deg)) scale(var(--ss,1))}
 .js .schematic-link{stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
 .js .schematic-bp,.js .schematic-dot{opacity:0}
-.js.hero-ready .schematic .piece{animation:pieceAssemble 3.4s linear var(--pt,0ms) forwards}
-.js.hero-ready .schematic-link{animation:linkDraw 3.4s linear var(--lt,0ms) forwards}
-.js.hero-ready .schematic-bp{animation:bpFade 3.4s linear var(--bt,0ms) forwards}
-.js.hero-ready .schematic-dot{animation:dotSettle 3.4s linear var(--bt,0ms) forwards}
+.js.hero-ready .schematic .piece{animation:pieceAssemble 2.6s linear var(--pt,0ms) forwards}
+.js.hero-ready .schematic-link{animation:linkDraw 2.6s linear var(--lt,0ms) forwards}
+.js.hero-ready .schematic-bp{animation:bpFade 2.6s linear var(--bt,0ms) forwards}
+.js.hero-ready .schematic-dot{animation:dotSettle 2.6s linear var(--bt,0ms) forwards}
 .schematic-dot{transform-box:view-box;transform-origin:240px 240px;filter:drop-shadow(0 0 5px rgba(200,169,126,.55))}
 @keyframes pieceAssemble{0%{opacity:0}2.4%{opacity:.36}11%{opacity:.36}13.5%{opacity:.42;transform:translate(var(--sx,0),var(--sy,0)) rotate(var(--sr,0deg)) scale(var(--ss,1));animation-timing-function:cubic-bezier(.45,.03,.2,1)}26%,100%{opacity:1;transform:translate(0,0) rotate(0deg) scale(1)}}
-@keyframes linkDraw{0%{opacity:0;stroke-dashoffset:1}4%{opacity:.6}11%{opacity:.6;stroke-dashoffset:0}14%{opacity:.45;stroke-dashoffset:0}16%,100%{opacity:0;stroke-dashoffset:0}}
+@keyframes linkDraw{0%{opacity:0;stroke-dashoffset:1}4%{opacity:.6}11%{opacity:.6;stroke-dashoffset:0}14%{opacity:.45;stroke-dashoffset:0}16%,100%{opacity:.16;stroke-dashoffset:0}}
 @keyframes bpFade{0%,21%{opacity:0}26%,100%{opacity:var(--bo,.34)}}
 @keyframes dotSettle{0%,21%{opacity:0;transform:scale(1.9)}26%,100%{opacity:1;transform:scale(1)}}
+/* once the structure is built it keeps a quiet pulse: dashes crawl, the core breathes, the glow drifts */
+@media (prefers-reduced-motion:no-preference){
+@keyframes bpMarch{from{stroke-dashoffset:0}to{stroke-dashoffset:-120}}
+@keyframes dotBreath{0%,100%{opacity:1}50%{opacity:.55}}
+@keyframes glowBreath{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.7}50%{transform:translate(-50%,-50%) scale(1.07);opacity:1}}
+.js.hero-ready .schematic-bp{animation:bpFade 2.6s linear var(--bt,0ms) forwards,bpMarch 24s linear 2.6s infinite}
+.js.hero-ready .schematic-dot{animation:dotSettle 2.6s linear var(--bt,0ms) forwards,dotBreath 5.4s ease-in-out 2.6s infinite}
+.hero-glow{animation:glowBreath 11s ease-in-out infinite}
+}
 
 
 /* the name is the centrepiece — each word slides in from the right behind a mask, staggered */
@@ -181,12 +190,12 @@ html:not(.js) body:has(.tab-section:target) .tab-section.active:not(:target){dis
 .btn-hero--ghost:hover{background:rgba(255,255,255,.07);border-color:rgba(200,169,126,.5);color:var(--text)}
 .btn-hero--ghost:hover i{transform:translate3d(0,-2px,0)}
 
-.hero-work{display:flex;align-items:center;justify-content:center;gap:.35rem 1.15rem;flex-wrap:wrap;margin:0 0 clamp(1.7rem,3vw,2.3rem);font-size:.82rem}
+.hero-work{display:flex;align-items:center;justify-content:center;gap:.35rem 1.15rem;flex-wrap:wrap;margin:0 0 clamp(.6rem,1.2vw,.9rem);font-size:.82rem}
 .hero-work-label{font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:#978d80;font-weight:700}
 .hero-work a{color:var(--text);text-decoration:none;font-weight:600;padding-bottom:2px;border-bottom:1px solid rgba(200,169,126,.26);transition:color .35s var(--ease-soft),border-color .35s var(--ease-soft)}
 .hero-work a:hover,.hero-work a:focus-visible{color:var(--accent-ink);border-bottom-color:var(--accent-ink)}
 
-.hero-marquee{position:relative;width:min(100%,900px);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%,#000 76%,transparent);mask-image:linear-gradient(90deg,transparent,#000 24%,#000 76%,transparent)}
+.hero-marquee{position:relative;width:min(100%,900px);overflow:hidden;margin-bottom:clamp(1.15rem,2.1vw,1.6rem);-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%,#000 76%,transparent);mask-image:linear-gradient(90deg,transparent,#000 24%,#000 76%,transparent)}
 .marquee-track{display:flex;width:max-content;animation:marquee 54s linear infinite}
 .hero-marquee:hover .marquee-track,.hero-marquee:focus-within .marquee-track{animation-play-state:paused}
 .marquee-group{display:flex;gap:.5rem;padding-right:.5rem}
@@ -336,14 +345,21 @@ body.show-footer footer{display:block}
 }
 @media (max-width:767.98px){
 .hero-inner{padding-inline:20px}
-.hero-name{font-size:clamp(2.85rem,13vw,4.2rem);letter-spacing:-.025em}
-.name-line{display:flex;flex-direction:column;align-items:center;gap:.02em}
-.hero-actions{flex-direction:column;align-items:stretch;width:100%;max-width:320px;margin-inline:auto}
-.btn-hero{justify-content:center}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(104px,29vw,140px);column-gap:1rem;align-items:center;row-gap:0}
+.hero-copy{display:contents}
+.hero-name{grid-column:1;grid-row:1;text-align:left;font-size:clamp(2.15rem,9.8vw,3rem);letter-spacing:-.03em;align-self:end}
+.name-line{display:flex;flex-direction:column;align-items:flex-start;gap:.02em}
+.hero-greet{text-align:left;font-size:.92rem;margin-bottom:.45rem}
+.hero-rule{grid-column:1;grid-row:2;margin:.85rem 0 0}
+.hero-visual{grid-column:2;grid-row:1/3;margin:0;align-self:center}
+.schematic{width:100%}
+.schematic-bp{display:none}
+.hero-role{grid-column:1/-1;grid-row:3;text-align:left;margin:1.05rem 0 .45rem}
+.hero-subtitle{grid-column:1/-1;grid-row:4;text-align:left;margin:0 0 1.3rem;max-width:none}
+.hero-actions{grid-column:1/-1;grid-row:5;flex-direction:row;flex-wrap:nowrap;justify-content:flex-start;width:100%;max-width:none;margin:0 0 1.1rem;gap:.6rem}
+.btn-hero{justify-content:center;padding:.8rem 1.05rem;font-size:.82rem}
 .hero-work{gap:.45rem .85rem;font-size:.78rem}
 .hero-work-label{flex-basis:100%}
-.schematic{width:min(70vw,300px)}
-.schematic-bp{display:none}
 .hero-marquee{max-width:100%}
 .hero-glow{filter:blur(34px)}
 .project-image{height:200px}
@@ -474,14 +490,7 @@ a[href^="http"]::after{content:" (" attr(href) ")";font-size:.72em;color:#555;fo
             </div>
         </div>
 
-        <p class="hero-work" data-hero style="--hd:1500ms">
-            <span class="hero-work-label">Selected work</span>
-            <a href="#projects" data-target="projects">Archi</a>
-            <a href="#projects" data-target="projects">Tactical Godfather</a>
-            <a href="#projects" data-target="projects">FlowGuard</a>
-        </p>
-
-        <div class="hero-marquee" data-hero style="--hd:1600ms">
+        <div class="hero-marquee" data-hero style="--hd:1450ms">
             <div class="marquee-track">
                 <div class="marquee-group">
                     <span class="chip"><i class="fa-brands fa-html5" aria-hidden="true"></i> HTML5</span>
@@ -511,6 +520,13 @@ a[href^="http"]::after{content:" (" attr(href) ")";font-size:.72em;color:#555;fo
                 </div>
             </div>
         </div>
+
+        <p class="hero-work" data-hero style="--hd:1650ms">
+            <span class="hero-work-label">Selected work</span>
+            <a href="#projects" data-target="projects">Archi</a>
+            <a href="#projects" data-target="projects">Tactical Godfather</a>
+            <a href="#projects" data-target="projects">FlowGuard</a>
+        </p>
 
         <div class="section-next" data-hero style="--hd:1700ms">
             <a class="btn-hero btn-hero--ghost section-next-btn" href="#about" data-target="about"><span class="section-next-kicker">Next</span> About me <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
