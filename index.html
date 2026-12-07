@@ -132,35 +132,26 @@ html:not(.js) body:has(.tab-section:target) .tab-section.active:not(:target){dis
 .hero-glow{left:auto;right:2%;top:48%;width:min(46vw,560px)}
 }
 
-/* the assembly: fragments → connections → one structure → 10s loop with a long settled hold */
+/* the loop: fragments scattered all over the frame drift in, lock into one structure, hold, then drift back out */
 .schematic .piece{transform-box:view-box;transform-origin:var(--ox,240px) var(--oy,240px);opacity:1}
-.schematic-pieces{filter:drop-shadow(0 0 7px rgba(200,169,126,.22))}
+.schematic-pieces{filter:drop-shadow(0 0 9px rgba(200,169,126,.34))}
 .schematic-links{display:none}
-.schematic-bp{opacity:0}
 .schematic-dot{opacity:1}
 .js .schematic-links{display:block}
-.js .schematic .piece{opacity:0;transform:translate(var(--sx,0),var(--sy,0)) rotate(var(--sr,0deg)) scale(var(--ss,1))}
+.js .schematic .piece{opacity:0;transform:translate(var(--sx,0px),var(--sy,0px)) rotate(var(--sr,0deg)) scale(var(--ss,1))}
 .js .schematic-link{stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
-.js .schematic-bp,.js .schematic-dot{opacity:0}
-.js.hero-ready .schematic .piece{animation:pieceAssemble 2.6s linear var(--pt,0ms) forwards}
-.js.hero-ready .schematic-link{animation:linkDraw 2.6s linear var(--lt,0ms) forwards}
-.js.hero-ready .schematic-bp{animation:bpFade 2.6s linear var(--bt,0ms) forwards}
-.js.hero-ready .schematic-dot{animation:dotSettle 2.6s linear var(--bt,0ms) forwards}
-.schematic-dot{transform-box:view-box;transform-origin:240px 240px;filter:drop-shadow(0 0 5px rgba(200,169,126,.55))}
-@keyframes pieceAssemble{0%{opacity:0}2.4%{opacity:.36}11%{opacity:.36}13.5%{opacity:.42;transform:translate(var(--sx,0),var(--sy,0)) rotate(var(--sr,0deg)) scale(var(--ss,1));animation-timing-function:cubic-bezier(.45,.03,.2,1)}26%,100%{opacity:1;transform:translate(0,0) rotate(0deg) scale(1)}}
-@keyframes linkDraw{0%{opacity:0;stroke-dashoffset:1}4%{opacity:.6}11%{opacity:.6;stroke-dashoffset:0}14%{opacity:.45;stroke-dashoffset:0}16%,100%{opacity:.16;stroke-dashoffset:0}}
-@keyframes bpFade{0%,21%{opacity:0}26%,100%{opacity:var(--bo,.34)}}
-@keyframes dotSettle{0%,21%{opacity:0;transform:scale(1.9)}26%,100%{opacity:1;transform:scale(1)}}
-/* once the structure is built it keeps a quiet pulse: dashes crawl, the core breathes, the glow drifts */
+.js .schematic-dot{opacity:0}
+.js.hero-ready .schematic .piece{animation:pieceDrift 13s cubic-bezier(.33,.08,.24,1) var(--pt,0ms) infinite both}
+.js.hero-ready .schematic-link{animation:linkCycle 13s ease-in-out var(--lt,0ms) infinite both}
+.js.hero-ready .schematic-dot{animation:dotCycle 13s ease-in-out var(--dt,0ms) infinite both}
+.schematic-dot{transform-box:view-box;transform-origin:240px 240px;filter:drop-shadow(0 0 6px rgba(200,169,126,.65))}
+@keyframes pieceDrift{0%{opacity:0;transform:translate(var(--sx,0px),var(--sy,0px)) rotate(var(--sr,0deg)) scale(var(--ss,1))}8%{opacity:.55}33%,84%{opacity:1;transform:translate(0,0) rotate(0deg) scale(1)}93%,100%{opacity:0;transform:translate(var(--sx,0px),var(--sy,0px)) rotate(var(--sr,0deg)) scale(var(--ss,1))}}
+@keyframes linkCycle{0%,6%{opacity:0;stroke-dashoffset:1}20%{opacity:.45;stroke-dashoffset:.55}33%,84%{opacity:.4;stroke-dashoffset:0}93%,100%{opacity:0;stroke-dashoffset:0}}
+@keyframes dotCycle{0%,26%{opacity:0;transform:scale(1.9)}33%{opacity:1;transform:scale(1)}56%{transform:scale(1.06)}64%{transform:scale(1)}84%{opacity:1;transform:scale(1)}93%,100%{opacity:0;transform:scale(1.9)}}
 @media (prefers-reduced-motion:no-preference){
-@keyframes bpMarch{from{stroke-dashoffset:0}to{stroke-dashoffset:-120}}
-@keyframes dotBreath{0%,100%{opacity:1}50%{opacity:.55}}
 @keyframes glowBreath{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.7}50%{transform:translate(-50%,-50%) scale(1.07);opacity:1}}
-.js.hero-ready .schematic-bp{animation:bpFade 2.6s linear var(--bt,0ms) forwards,bpMarch 24s linear 2.6s infinite}
-.js.hero-ready .schematic-dot{animation:dotSettle 2.6s linear var(--bt,0ms) forwards,dotBreath 5.4s ease-in-out 2.6s infinite}
 .hero-glow{animation:glowBreath 11s ease-in-out infinite}
 }
-
 
 /* the name is the centrepiece — each word slides in from the right behind a mask, staggered */
 .hero-name{font-size:clamp(2.9rem,8.4vw,6.2rem);font-weight:800;letter-spacing:-.035em;line-height:1;margin:0;color:var(--text)}
@@ -353,7 +344,6 @@ body.show-footer footer{display:block}
 .hero-rule{grid-column:1;grid-row:2;margin:.85rem 0 0}
 .hero-visual{grid-column:2;grid-row:1/3;margin:0;align-self:center}
 .schematic{width:100%}
-.schematic-bp{display:none}
 .hero-role{grid-column:1/-1;grid-row:3;text-align:left;margin:1.05rem 0 .45rem}
 .hero-subtitle{grid-column:1/-1;grid-row:4;text-align:left;margin:0 0 1.3rem;max-width:none}
 .hero-actions{grid-column:1/-1;grid-row:5;flex-direction:row;flex-wrap:nowrap;justify-content:flex-start;width:100%;max-width:none;margin:0 0 1.1rem;gap:.6rem}
@@ -379,7 +369,6 @@ body.show-footer footer{display:block}
 [data-hero]{opacity:1!important;transform:none!important;filter:none!important}
 .schematic .piece{opacity:1!important;transform:none!important;animation:none!important}
 .schematic-links,.schematic-link,.schematic-noise{display:none!important}
-.schematic-bp{opacity:var(--bo,.3)!important;animation:none!important}
 .schematic-dot{opacity:1!important;transform:none!important;animation:none!important}
 .js [data-reveal],.js [data-reveal].line-grow{opacity:1!important;transform:none!important}
 }
@@ -463,7 +452,7 @@ a[href^="http"]::after{content:" (" attr(href) ")";font-size:.72em;color:#555;fo
 
             <div class="hero-visual" aria-hidden="true">
                 <svg class="schematic" viewBox="0 0 480 480" xmlns="http://www.w3.org/2000/svg" role="presentation" focusable="false">
-                    <g class="schematic-links" fill="none" stroke="currentColor" stroke-width="1">
+                    <g class="schematic-links" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-opacity=".9">
                         <path class="schematic-link" pathLength="1" style="--lt:0ms" d="M86 99L399 102"/>
                         <path class="schematic-link" pathLength="1" style="--lt:80ms" d="M399 102L392 395"/>
                         <path class="schematic-link" pathLength="1" style="--lt:160ms" d="M392 395L90 399"/>
@@ -471,21 +460,18 @@ a[href^="http"]::after{content:" (" attr(href) ")";font-size:.72em;color:#555;fo
                         <path class="schematic-link" pathLength="1" style="--lt:140ms" d="M272 89L96 265"/>
                         <path class="schematic-link" pathLength="1" style="--lt:220ms" d="M213 387L380 210"/>
                     </g>
-                    <g class="schematic-bp" fill="none" stroke="currentColor" stroke-width="1" style="--bo:.34" stroke-dasharray="2 8">
-                        <rect x="80" y="80" width="320" height="320"/>
+                    <g class="schematic-pieces" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square">
+                        <path class="piece" style="--ox:152px;--oy:152px;--sx:-108px;--sy:-86px;--sr:-17deg;--pt:0ms" d="M96 208V96H208"/>
+                        <path class="piece" style="--ox:328px;--oy:152px;--sx:112px;--sy:-98px;--sr:19deg;--pt:90ms" d="M272 96H384V208"/>
+                        <path class="piece" style="--ox:328px;--oy:328px;--sx:104px;--sy:110px;--sr:-15deg;--pt:150ms" d="M384 272V384H272"/>
+                        <path class="piece" style="--ox:152px;--oy:328px;--sx:-100px;--sy:116px;--sr:16deg;--pt:60ms" d="M208 384H96V272"/>
+                        <path class="piece" style="--ox:240px;--oy:153px;--sx:74px;--sy:-122px;--sr:26deg;--pt:210ms" d="M240 204V114M234 102H246V114H234Z"/>
+                        <path class="piece" style="--ox:240px;--oy:327px;--sx:-82px;--sy:118px;--sr:-22deg;--pt:120ms" d="M240 276V366M234 366H246V378H234Z"/>
+                        <path class="piece" style="--ox:153px;--oy:240px;--sx:-118px;--sy:64px;--sr:20deg;--pt:180ms" d="M204 240H114M102 234V246H114V234Z"/>
+                        <path class="piece" style="--ox:327px;--oy:240px;--sx:120px;--sy:-70px;--sr:-24deg;--pt:240ms" d="M276 240H366M366 234H378V246H366Z"/>
+                        <rect class="piece" style="--ox:240px;--oy:240px;--sx:38px;--sy:-56px;--sr:78deg;--ss:.55;--pt:270ms" x="210" y="210" width="60" height="60"/>
                     </g>
-                    <g class="schematic-pieces" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square">
-                        <path class="piece" style="--ox:152px;--oy:152px;--sx:-66px;--sy:-53px;--sr:-9deg;--pt:120ms" d="M96 208V96H208"/>
-                        <path class="piece" style="--ox:328px;--oy:152px;--sx:71px;--sy:-50px;--sr:11deg;--pt:160ms" d="M272 96H384V208"/>
-                        <path class="piece" style="--ox:328px;--oy:328px;--sx:64px;--sy:67px;--sr:-8deg;--pt:200ms" d="M384 272V384H272"/>
-                        <path class="piece" style="--ox:152px;--oy:328px;--sx:-62px;--sy:71px;--sr:10deg;--pt:240ms" d="M208 384H96V272"/>
-                        <path class="piece" style="--ox:240px;--oy:153px;--sx:32px;--sy:-64px;--sr:15deg;--pt:280ms" d="M240 204V114M234 102H246V114H234Z"/>
-                        <path class="piece" style="--ox:240px;--oy:327px;--sx:-27px;--sy:60px;--sr:-13deg;--pt:300ms" d="M240 276V366M234 366H246V378H234Z"/>
-                        <path class="piece" style="--ox:153px;--oy:240px;--sx:-57px;--sy:25px;--sr:12deg;--pt:320ms" d="M204 240H114M102 234V246H114V234Z"/>
-                        <path class="piece" style="--ox:327px;--oy:240px;--sx:53px;--sy:-30px;--sr:-10deg;--pt:340ms" d="M276 240H366M366 234H378V246H366Z"/>
-                        <rect class="piece" style="--ox:240px;--oy:240px;--sx:22px;--sy:-34px;--sr:45deg;--ss:.7;--pt:360ms" x="210" y="210" width="60" height="60"/>
-                    </g>
-                    <rect class="schematic-dot" x="233" y="233" width="14" height="14" fill="currentColor" style="--bo:1;--bt:200ms"/>
+                    <rect class="schematic-dot" x="233" y="233" width="14" height="14" fill="currentColor" style="--dt:60ms"/>
                 </svg>
             </div>
         </div>
@@ -556,15 +542,16 @@ a[href^="http"]::after{content:" (" attr(href) ")";font-size:.72em;color:#555;fo
                         <span class="about-index" aria-hidden="true">01</span>
                         <p class="about-copy about-copy--lead">
                             I'm a <strong>junior full stack developer</strong> in Addis Ababa, and a Computer Science graduate
-                            from <strong>Unity University</strong>. I like owning a feature end to end — the layout on screen,
-                            the states nobody notices until they break, and the database underneath it.
+                            from <strong>Unity University</strong>. I like coding because it helps me fix real problems — mine,
+                            or someone else's — in a way that makes their life a little easier.
                         </p>
                     </div>
                     <div class="about-note" data-reveal style="--d:260ms">
                         <span class="about-index" aria-hidden="true">02</span>
                         <p class="about-copy">
-                            I like the part where something isn't working and I have to find out why. Most of what I know came
-                            from that — building a project, breaking it, and staying with it until it made sense.
+                            My favourite part is a real problem I have to get deep into: understanding it, working out what
+                            needs to happen, and staying with it until it works. That's where most of what I know came from —
+                            building something, breaking it, and fixing it until it made sense.
                         </p>
                     </div>
                     <div class="about-note" data-reveal style="--d:320ms">
