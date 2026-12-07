@@ -1,0 +1,19 @@
+name: mobile marquee
+on: push
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch, verify, commit
+        run: |
+          test "$(git hash-object index.html)" = "1a834be9657c61d07cd72244d8759bf24c7c1d86"
+          python3 hero_marquee_mobile.py
+          git rm --quiet hero_marquee_mobile.py .github/workflows/hero-marquee-mobile.yml
+          git config user.name "bereket-codes"
+          git config user.email "tadessebereket779@gmail.com"
+          git add index.html
+          git commit -m "Show the skills marquee on phones"
+          git push
