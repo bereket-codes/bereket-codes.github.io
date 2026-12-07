@@ -1,0 +1,22 @@
+name: chips
+on: push
+permissions:
+  contents: write
+jobs:
+  chips:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: chips
+        run: |
+          set -e
+          python3 chips.py
+          test "$(git hash-object index.html)" = "0162a5d018f832a5a5ea42e55a4df31545f4b2c8"
+      - name: commit
+        run: |
+          git config user.name 'Bereket Tadesse'
+          git config user.email 'tadessebereket779@gmail.com'
+          git rm --quiet chips.py .github/workflows/chips.yml
+          git add index.html
+          git commit -m 'Keep every skill chip the same width'
+          git push
