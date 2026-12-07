@@ -1,0 +1,19 @@
+name: hero final
+on: push
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch, verify, commit
+        run: |
+          test "$(git hash-object index.html)" = "b054d5c0580e839d578d27c36d68312d517c2539"
+          python3 hero_final.py
+          git rm --quiet hero_final.py .github/workflows/hero-final.yml
+          git config user.name "bereket-codes"
+          git config user.email "tadessebereket779@gmail.com"
+          git add index.html
+          git commit -m "Drop the schematic diagonals and run the loop on a 9s cycle"
+          git push
