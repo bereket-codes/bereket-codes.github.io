@@ -1,0 +1,22 @@
+name: lift
+on: push
+permissions:
+  contents: write
+jobs:
+  lift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply
+        run: |
+          set -e
+          python3 chips_lift.py
+          test "$(git hash-object index.html)" = "04e8d92171ab16b0cd78b1ea950ed1c7f8785877"
+      - name: commit
+        run: |
+          git config user.name 'Bereket Tadesse'
+          git config user.email 'tadessebereket779@gmail.com'
+          git rm --quiet chips_lift.py .github/workflows/lift.yml
+          git add index.html
+          git commit -m 'Lift the tools strip so it reads under the CTA'
+          git push
