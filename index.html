@@ -203,6 +203,11 @@ html:not(.js) body:has(.tab-section:target) .tab-section.active:not(:target){dis
 .btn-hero--ghost{background:var(--ghost-bg);color:var(--text);border-color:var(--border);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .btn-hero--ghost:hover{background:var(--surface);border-color:var(--accent);color:var(--text)}
 .btn-hero--ghost:hover i{transform:translate3d(0,-2px,0)}
+.projects-more{display:flex;align-items:center;justify-content:space-between;gap:1.2rem 2rem;flex-wrap:wrap;margin-top:2.3rem;padding:1.3rem 1.6rem;border:1px dashed rgba(200,169,126,.26);border-radius:1.1rem;background:rgba(255,255,255,.015)}
+.projects-more-kicker{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--accent-ink);margin:0 0 .35rem}
+.projects-more-copy{margin:0;color:var(--muted);font-size:.92rem;line-height:1.6;max-width:52ch}
+.projects-more-link{display:inline-flex;align-items:center;gap:.45rem;font-size:.8rem;font-weight:600;color:var(--text);text-decoration:none;border-bottom:1px solid rgba(200,169,126,.35);padding-bottom:2px;white-space:nowrap;transition:color .35s var(--ease-soft),border-color .35s var(--ease-soft)}
+.projects-more-link:hover,.projects-more-link:focus-visible{color:var(--accent-ink);border-color:var(--accent-ink)}
 .section-next{display:flex;justify-content:center;margin-top:clamp(1.9rem,3.2vw,2.6rem)}
 .section-next-btn{gap:.55rem;padding:.72rem 1.35rem;font-size:.84rem}
 .section-next-kicker{font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600;transition:color .35s var(--ease-soft)}
@@ -370,7 +375,7 @@ body.show-footer footer{display:block}
 .hero-visual{margin-top:.9rem}
 }
 @media print{
-.site-nav,.scroll-progress,.hero-atmos,.hero-marquee,.hero-visual,.section-next,.skip,footer{display:none!important}
+.site-nav,.scroll-progress,.hero-atmos,.hero-marquee,.hero-visual,.section-next,.projects-more,.skip,footer{display:none!important}
 #home{background:#fff!important;color:#000!important}
 .hero-role,.hero-subtitle,.hero-greet,.hero-work a,.hero-work-label{color:#000!important}
 .hero-name{color:#111!important}
@@ -535,7 +540,8 @@ a[href^="http"]::after{content:" (" attr(href) ")";font-size:.72em;color:#555;fo
                         <span class="about-index" aria-hidden="true">01</span>
                         <p class="about-copy about-copy--lead">
                             I'm a <strong>junior full stack developer</strong> in Addis Ababa, and a Computer Science graduate
-                            from <strong>Unity University</strong>. React, Next.js and TypeScript on the front end, Node and Supabase behind it.
+                            from <strong>Unity University</strong>. I like owning a feature end to end — the layout on screen,
+                            the states nobody notices until they break, and the database underneath it.
                         </p>
                     </div>
                     <div class="about-note" data-reveal style="--d:260ms">
@@ -723,7 +729,14 @@ a[href^="http"]::after{content:" (" attr(href) ")";font-size:.72em;color:#555;fo
             </div>
         </div>
 
-        <div class="section-next" data-reveal style="--d:360ms">
+        <div class="projects-more" data-reveal style="--d:300ms">
+            <div>
+                <p class="projects-more-kicker">In progress</p>
+                <p class="projects-more-copy">The next builds are underway. Nothing goes up until it is worth looking at — when it is, it lands here and in the repos first.</p>
+            </div>
+            <a class="projects-more-link" href="https://github.com/bereket-codes" target="_blank" rel="noopener noreferrer">Watch the repos <i class="fa-brands fa-github" aria-hidden="true"></i></a>
+        </div>
+                <div class="section-next" data-reveal style="--d:360ms">
             <a class="btn-hero btn-hero--ghost section-next-btn" href="#contact" data-target="contact"><span class="section-next-kicker">Next</span> Let's talk <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         </div>
     </div>
