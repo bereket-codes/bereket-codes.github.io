@@ -1,0 +1,31 @@
+name: patch-og
+on: [push, workflow_dispatch]
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish a fresh social card URL
+        run: |
+          cp og.jpg og-card.jpg
+          python3 - <<'PY'
+          import io
+          p = 'index.html'
+          s = io.open(p, encoding='utf-8').read()
+          old = 'https://bereket-codes.github.io/og.jpg'
+          new = 'https://bereket-codes.github.io/og-card.jpg'
+          assert s.count(old) == 2, 'og urls'
+          s = s.replace(old, new)
+          io.open(p, 'w', encoding='utf-8').write(s)
+          print('patched ok')
+          PY
+      - name: Commit then remove this workflow
+        run: |
+          git config user.name "Bereket"
+          git config user.email "bereket-codes@users.noreply.github.com"
+          git rm -q .github/workflows/patch-og.yml
+          git add -A
+          git commit -m "Point the social preview at a fresh card URL so link unfurls stop using the old image"
+          git push
