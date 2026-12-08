@@ -277,7 +277,7 @@ html:not(.js) body:has(.tab-section:target) .tab-section.active:not(:target){dis
 .project-name{font-size:1.42rem;line-height:1.2;font-weight:800;letter-spacing:-.02em;margin:0}
 .project-date{font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:nowrap}
 .project-body p{color:var(--muted);line-height:1.68;font-size:.94rem}
-.project-specs{list-style:none;display:flex;flex-wrap:wrap;gap:.35rem 1rem;margin:.9rem 0 0;padding:0;font-size:.75rem;font-weight:600;color:var(--accent-ink)}
+.project-specs{list-style:none;display:flex;flex-direction:column;gap:.3rem 1rem;margin:.9rem 0 0;padding:0;font-size:.75rem;font-weight:600;color:var(--accent-ink)}
 .project-specs li{position:relative;padding-left:.72rem}
 .project-specs li::before{content:'';position:absolute;left:0;top:.48em;width:4px;height:4px;border-radius:50%;background:var(--accent-dark)}
 .project-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:.95rem 0 1.35rem}
@@ -287,9 +287,9 @@ html:not(.js) body:has(.tab-section:target) .tab-section.active:not(:target){dis
 .project-links .btn-project,.project-links .link-project{width:100%;justify-content:center;text-align:center;white-space:normal}
 /* auto-adapting grid: 4 across, 2 on tablets, 1 on phones, leftover cards centred */
 .projects-grid{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:1.5rem}
-.projects-grid>.project-col{flex:1 1 240px;min-width:0;max-width:calc(25% - 1.125rem);display:flex}
-@media (max-width:991.98px){.projects-grid>.project-col{max-width:calc(50% - .75rem)}}
-@media (max-width:767.98px){.projects-grid>.project-col{max-width:100%}}
+.projects-grid>.project-col{flex:0 0 calc(25% - 1.125rem);min-width:0;max-width:calc(25% - 1.125rem);display:flex}
+@media (max-width:991.98px){.projects-grid>.project-col{flex:0 0 calc(50% - .75rem);max-width:calc(50% - .75rem)}}
+@media (max-width:767.98px){.projects-grid>.project-col{flex:0 0 100%;max-width:100%}}
 .btn-project{display:inline-flex;align-items:center;gap:.45rem;background:var(--solid-bg);color:var(--solid-ink);padding:.62rem 1.3rem;border-radius:999px;font-weight:600;font-size:.85rem;text-decoration:none;transition:background .35s var(--ease-soft),transform .5s var(--ease-spring),box-shadow .5s var(--ease-out-expo)}
 .btn-project i{transition:transform .5s var(--ease-spring)}
 .btn-project:hover{background:var(--accent-ink);color:var(--on-accent);transform:translate3d(0,-2px,0);box-shadow:0 16px 28px -18px rgba(138,102,52,1)}
