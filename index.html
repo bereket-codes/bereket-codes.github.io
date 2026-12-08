@@ -283,7 +283,13 @@ html:not(.js) body:has(.tab-section:target) .tab-section.active:not(:target){dis
 .project-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:.95rem 0 1.35rem}
 .project-tag{font-size:.7rem;background:var(--bg);color:var(--muted);padding:.32rem .72rem;border-radius:999px;font-weight:500;border:1px solid transparent;transition:border-color .4s var(--ease-soft),color .4s var(--ease-soft)}
 .project-card:hover .project-tag{border-color:var(--border)}
-.project-links{display:flex;align-items:center;gap:1.1rem;flex-wrap:wrap;margin-top:auto}
+.project-links{display:flex;flex-direction:column;align-items:stretch;gap:.5rem;margin-top:auto}
+.project-links .btn-project,.project-links .link-project{width:100%;justify-content:center;text-align:center;white-space:normal}
+/* auto-adapting grid: 4 across, 2 on tablets, 1 on phones, leftover cards centred */
+.projects-grid{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:1.5rem}
+.projects-grid>.project-col{flex:1 1 240px;min-width:0;max-width:calc(25% - 1.125rem);display:flex}
+@media (max-width:991.98px){.projects-grid>.project-col{max-width:calc(50% - .75rem)}}
+@media (max-width:767.98px){.projects-grid>.project-col{max-width:100%}}
 .btn-project{display:inline-flex;align-items:center;gap:.45rem;background:var(--solid-bg);color:var(--solid-ink);padding:.62rem 1.3rem;border-radius:999px;font-weight:600;font-size:.85rem;text-decoration:none;transition:background .35s var(--ease-soft),transform .5s var(--ease-spring),box-shadow .5s var(--ease-out-expo)}
 .btn-project i{transition:transform .5s var(--ease-spring)}
 .btn-project:hover{background:var(--accent-ink);color:var(--on-accent);transform:translate3d(0,-2px,0);box-shadow:0 16px 28px -18px rgba(138,102,52,1)}
@@ -635,8 +641,8 @@ a[href^="http"]::after{content:" (" attr(href) ")";font-size:.72em;color:#555;fo
             <h2 class="section-title" id="projects-title" data-heading tabindex="-1" data-reveal style="--d:80ms">Featured<br>Projects</h2>
             <div class="section-line line-grow center" data-reveal style="--d:180ms"></div>
         </div>
-        <div class="row g-4 justify-content-center align-items-stretch" data-stagger>
-            <div class="col-12 col-md-6 col-lg-3" data-reveal>
+        <div class="projects-grid" data-stagger>
+            <div class="project-col" data-reveal>
                 <article class="card-surface project-card" data-tilt="5">
                     <div class="project-image">
                         <img src="Archi.jpg" alt="Archi explore page with its warm dark hero and a grid of student portfolios" width="1200" height="800" loading="lazy" decoding="async" data-fallback>
@@ -663,7 +669,7 @@ a[href^="http"]::after{content:" (" attr(href) ")";font-size:.72em;color:#555;fo
                     </div>
                 </article>
             </div>
-            <div class="col-12 col-md-6 col-lg-3" data-reveal>
+            <div class="project-col" data-reveal>
                 <article class="card-surface project-card" data-tilt="5">
                     <div class="project-image">
                         <img src="TacticalGodfather.jpg" alt="Tactical Godfather lineup builder with a full XI on the pitch" width="1200" height="800" loading="lazy" decoding="async" data-fallback>
@@ -690,7 +696,7 @@ a[href^="http"]::after{content:" (" attr(href) ")";font-size:.72em;color:#555;fo
                     </div>
                 </article>
             </div>
-            <div class="col-12 col-md-6 col-lg-3" data-reveal>
+            <div class="project-col" data-reveal>
                 <article class="card-surface project-card" data-tilt="5">
                     <div class="project-image">
                         <img src="Flowguard.jpg" alt="FlowGuard landing page with its three-step allocation flow" width="1200" height="800" loading="lazy" decoding="async" data-fallback>
@@ -717,7 +723,7 @@ a[href^="http"]::after{content:" (" attr(href) ")";font-size:.72em;color:#555;fo
                     </div>
                 </article>
             </div>
-            <div class="col-12 col-md-6 col-lg-3" data-reveal>
+            <div class="project-col" data-reveal>
                 <article class="card-surface project-card" data-tilt="5">
                     <div class="project-image">
                         <img src="Habeshacart.jpg" alt="HabeshaCart storefront with birr pricing and a live cart total" width="900" height="600" loading="lazy" decoding="async" data-fallback>
